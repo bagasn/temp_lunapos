@@ -26,7 +26,7 @@ class __BootContentState extends State<_BootContent> {
   @override
   void initState() {
     super.initState();
-    _checkUserAuth();
+    // _checkUserAuth();
   }
 
   @override
@@ -48,7 +48,7 @@ class __BootContentState extends State<_BootContent> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Assets.images.imgLunaposBrandWhite.svg(width: 280),
-                  SizedBox(height: 42),
+                  SizedBox(height: 16),
                   Text(
                     'Preparing the aplication, please wait...',
                     style: TextStyle(color: Colors.white, fontSize: 16),
