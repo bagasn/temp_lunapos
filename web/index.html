@@ -18,7 +18,8 @@
 
     <meta charset="UTF-8" />
     <meta content="IE=Edge" http-equiv="X-UA-Compatible" />
-    <meta name="description" content="A new Flutter project." />
+    <meta name="description" content="Luna POS - Point of Sales Application" />
+    <meta name="theme-color" content="#53387D" />
 
     <!-- iOS meta tags & icons -->
     <meta name="mobile-web-app-capable" content="yes" />
@@ -29,10 +30,137 @@
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
 
-    <title>pos</title>
+    <!-- Preload splash assets -->
+    <link rel="preload" as="image" href="splash/img_lunapos_brand_white.svg" />
+
+    <title>Luna POS</title>
     <link rel="manifest" href="manifest.json" />
+
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #53387d;
+        overflow: hidden;
+      }
+
+      #splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background-color: #53387d;
+        opacity: 1;
+        transition: opacity 0.25s ease-out;
+      }
+
+      #splash.splash-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      #splash-content {
+        width: 100%;
+        height: 100%;
+        padding: 16px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+      }
+
+      #splash-logo {
+        width: 280px;
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      #splash-loader {
+        position: relative;
+        width: 240px;
+        max-width: 100%;
+        height: 4px;
+        border-radius: 999px;
+        background-color: rgba(255, 255, 255, 0.22);
+        overflow: hidden;
+      }
+
+      #splash-loader-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 40%;
+        height: 100%;
+        border-radius: 999px;
+        background-color: #ffffff;
+        will-change: transform;
+        animation: splash-loading 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+
+      @keyframes splash-loading {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(350%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #splash {
+          transition: none;
+        }
+
+        #splash-loader-bar {
+          animation: none;
+          width: 50%;
+          left: 25%;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="splash" aria-label="Loading Luna POS">
+      <div id="splash-content">
+        <img
+          id="splash-logo"
+          src="splash/img_lunapos_brand_white.svg"
+          alt="Luna POS"
+          width="280"
+        />
+        <div id="splash-loader" role="progressbar" aria-label="Loading">
+          <div id="splash-loader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.addEventListener(
+        "flutter-first-frame",
+        function () {
+          var splash = document.getElementById("splash");
+          if (!splash) return;
+          splash.classList.add("splash-hidden");
+          splash.addEventListener(
+            "transitionend",
+            function () {
+              splash.remove();
+            },
+            { once: true },
+          );
+          setTimeout(function () {
+            if (splash.parentNode) splash.remove();
+          }, 400);
+        },
+        { once: true },
+      );
+    </script>
+
     <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
