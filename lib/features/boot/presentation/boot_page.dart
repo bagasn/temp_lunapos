@@ -41,17 +41,18 @@ class __BootContentState extends State<_BootContent> {
 
           Positioned.fill(
             child: Container(
-              padding: EdgeInsets.all(16),
+              padding: EdgeInsets.all(24),
               alignment: Alignment.center,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Assets.images.imgLunaposBrandWhite.svg(width: 280),
-                  SizedBox(height: 16),
+                  Assets.images.imgLunaposBrandWhite.svg(width: 300),
+                  SizedBox(height: 24),
                   Text(
-                    'Preparing the aplication, please wait...',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
+                    'Satu Aplikasi kasir untuk Semua Jenis Usaha',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: Colors.white, fontSize: 22),
                   ),
                 ],
               ),

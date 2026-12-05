@@ -1,15 +1,11 @@
 import 'package:drift/drift.dart';
 import 'package:pos/core/database/connection/connection.dart';
 import 'package:pos/core/database/tables/setting/account.dart';
-import 'package:pos/core/database/tables/setting/display.dart';
 import 'package:pos/core/database/tables/setting/outlet.dart';
-import 'package:pos/core/database/tables/setting/system_setting.dart';
 
 part 'setting_database.g.dart';
 
-@DriftDatabase(
-  tables: [TableSystemSetting, TableAccount, TableOutlet, TableDisplay],
-)
+@DriftDatabase(tables: [TableAccount, TableOutlet])
 class SettingDatabase extends _$SettingDatabase {
   SettingDatabase() : super(connectDatabase('db_system'));
 
@@ -22,9 +18,8 @@ class SettingDatabase extends _$SettingDatabase {
       await m.createAll();
     },
     onUpgrade: (m, from, to) async {
-      // if (from < 1) {
-      //   await m.createAll();
-      // }
+      await m.deleteTable(tableAccount.actualTableName);
+      await m.deleteTable(tableOutlet.actualTableName);
     },
   );
 }
