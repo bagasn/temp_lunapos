@@ -11,15 +11,4 @@ class SettingDatabase extends _$SettingDatabase {
 
   @override
   int get schemaVersion => 1;
-
-  @override
-  MigrationStrategy get migration => MigrationStrategy(
-    onCreate: (m) async {
-      await m.createAll();
-    },
-    onUpgrade: (m, from, to) async {
-      await m.deleteTable(tableAccount.actualTableName);
-      await m.deleteTable(tableOutlet.actualTableName);
-    },
-  );
 }

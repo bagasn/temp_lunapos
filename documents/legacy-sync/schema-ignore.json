@@ -1,0 +1,10 @@
+{
+  "tableAliases": {},
+  "columnAliases": {
+    "outletSettings": {
+      "lastLoginUseId": "lastLoginUserId"
+    }
+  },
+  "ignoredTables": {},
+  "ignoredColumns": {}
+}
