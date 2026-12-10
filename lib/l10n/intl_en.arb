@@ -452,5 +452,13 @@
   "lbl_logDate": "Date",
   "@lbl_logDate": {"description": "Transaction log table header: Date"},
   "lbl_logDescription": "Description",
-  "@lbl_logDescription": {"description": "Transaction log table header: Description"}
+  "@lbl_logDescription": {"description": "Transaction log table header: Description"},
+  "lbl_username": "Username",
+  "@lbl_username": {"description": "Username field label on login form"},
+  "hint_inputUsername": "Enter your email or username",
+  "@hint_inputUsername": {"description": "Username or email input placeholder on login form"},
+  "err_fieldRequired": "This field is required",
+  "@err_fieldRequired": {"description": "Validation error when a required field is empty"},
+  "err_passwordRequired": "Password is required",
+  "@err_passwordRequired": {"description": "Validation error when password field is empty"}
 }

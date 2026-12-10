@@ -512,4 +512,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get lbl_logDescription => 'Deskripsi';
+
+  @override
+  String get lbl_username => 'Username';
+
+  @override
+  String get hint_inputUsername => 'Masukkan email atau username Anda';
+
+  @override
+  String get err_fieldRequired => 'Field ini wajib diisi';
+
+  @override
+  String get err_passwordRequired => 'Kata sandi wajib diisi';
 }

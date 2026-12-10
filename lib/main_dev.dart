@@ -10,10 +10,11 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: 'envs/dev.env');
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
   await configureDependencies(Env.dev);
   await locator<LanguageService>().initLocale();
 
-  await Future.delayed(Duration(seconds: 2));
+  Future.delayed(Duration(seconds: 2));
 
   runApp(const Application());
 }

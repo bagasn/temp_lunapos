@@ -3,17 +3,15 @@ import 'package:injectable/injectable.dart';
 import 'package:pos/core/local_storage/session_manager.dart';
 import 'package:pos/features/auth/login/data/datasources/login_service.dart';
 import 'package:pos/features/auth/login/domain/entities/login_entity.dart';
-import 'package:pos/features/auth/login/domain/repositories/login_repository.dart';
 import 'package:pos/shared/domain/entities/failure.dart';
 
-@LazySingleton(as: LoginRepository)
-class LoginRepositoryImpl implements LoginRepository {
+@lazySingleton
+class LoginRepository {
   final LoginService _loginService;
   final SessionManager _sessionManager;
 
-  LoginRepositoryImpl(this._loginService, this._sessionManager);
+  LoginRepository(this._loginService, this._sessionManager);
 
-  @override
   Future<Either<Failure, LoginEntity>> loginWithPassword({
     required String username,
     required String password,

@@ -26,7 +26,7 @@ class __BootContentState extends State<_BootContent> {
   @override
   void initState() {
     super.initState();
-    // _checkUserAuth();
+    _checkUserAuth();
   }
 
   @override

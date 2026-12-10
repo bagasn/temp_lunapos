@@ -511,4 +511,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lbl_logDescription => 'Description';
+
+  @override
+  String get lbl_username => 'Username';
+
+  @override
+  String get hint_inputUsername => 'Enter your email or username';
+
+  @override
+  String get err_fieldRequired => 'This field is required';
+
+  @override
+  String get err_passwordRequired => 'Password is required';
 }

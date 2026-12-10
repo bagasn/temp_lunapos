@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/core/theme/app_button_style.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/generated/colors.gen.dart';
 import 'package:pos/generated/fonts.gen.dart';
@@ -35,17 +36,9 @@ class AppTheme {
       labelLarge: AppTextStyles.labelLarge,
       labelSmall: AppTextStyles.labelSmall,
     ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.primary,
-        foregroundColor: AppColors.textWhite,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
-    ),
+    elevatedButtonTheme: AppButtonStyle.elevatedButtonThemeData,
+    outlinedButtonTheme: AppButtonStyle.outlinedButtonTheme,
+    filledButtonTheme: AppButtonStyle.filledButtonThemeData,
+    textButtonTheme: AppButtonStyle.textButtonThemeData,
   );
 }

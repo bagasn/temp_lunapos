@@ -1087,6 +1087,30 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Deskripsi'**
   String get lbl_logDescription;
+
+  /// Username field label on login form
+  ///
+  /// In id, this message translates to:
+  /// **'Username'**
+  String get lbl_username;
+
+  /// Username or email input placeholder on login form
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan email atau username Anda'**
+  String get hint_inputUsername;
+
+  /// Validation error when a required field is empty
+  ///
+  /// In id, this message translates to:
+  /// **'Field ini wajib diisi'**
+  String get err_fieldRequired;
+
+  /// Validation error when password field is empty
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi wajib diisi'**
+  String get err_passwordRequired;
 }
 
 class _AppLocalizationsDelegate

@@ -31,7 +31,7 @@
     <link rel="icon" href="/favicon.ico" sizes="any" />
 
     <!-- Preload splash assets -->
-    <link rel="preload" as="image" href="splash/img_lunapos_brand_white.svg" />
+    <link rel="preload" as="image" href="splash/ic_lunapos_logo.svg" />
 
     <title>Luna POS</title>
     <link rel="manifest" href="manifest.json" />
@@ -64,7 +64,7 @@
       #splash-content {
         width: 100%;
         height: 100%;
-        padding: 16px;
+        padding: 24px;
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
@@ -74,8 +74,9 @@
       }
 
       #splash-logo {
-        width: 280px;
+        width: 100px;
         max-width: 100%;
+        padding-bottom: 16px;
         height: auto;
         display: block;
       }
@@ -129,9 +130,9 @@
       <div id="splash-content">
         <img
           id="splash-logo"
-          src="splash/img_lunapos_brand_white.svg"
+          src="splash/ic_lunapos_logo.svg"
           alt="Luna POS"
-          width="280"
+          width="100"
         />
         <div id="splash-loader" role="progressbar" aria-label="Loading">
           <div id="splash-loader-bar"></div>

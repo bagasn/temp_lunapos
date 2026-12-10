@@ -28,7 +28,7 @@ class LoginLeftPanel extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16.0),
               child: Text(
-                '© 2022 - PT LUNA Aplikasi Indonesia. All rights reserved.',
+                '© 2026 - PT LUNA Aplikasi Indonesia. All rights reserved.',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,

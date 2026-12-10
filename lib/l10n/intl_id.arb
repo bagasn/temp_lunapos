@@ -665,5 +665,21 @@
   "lbl_logDescription": "Deskripsi",
   "@lbl_logDescription": {
     "description": "Transaction log table header: Description"
+  },
+  "lbl_username": "Username",
+  "@lbl_username": {
+    "description": "Username field label on login form"
+  },
+  "hint_inputUsername": "Masukkan email atau username Anda",
+  "@hint_inputUsername": {
+    "description": "Username or email input placeholder on login form"
+  },
+  "err_fieldRequired": "Field ini wajib diisi",
+  "@err_fieldRequired": {
+    "description": "Validation error when a required field is empty"
+  },
+  "err_passwordRequired": "Kata sandi wajib diisi",
+  "@err_passwordRequired": {
+    "description": "Validation error when password field is empty"
   }
 }

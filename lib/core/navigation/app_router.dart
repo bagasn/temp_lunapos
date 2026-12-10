@@ -6,7 +6,7 @@ import 'package:pos/features/auth/login/presentation/login_page.dart';
 import 'package:pos/features/auth/login_pos/presentation/input_pin/login_pos_input_pin.dart';
 import 'package:pos/features/auth/login_pos/presentation/select_user/login_pos_user_page.dart';
 import 'package:pos/features/auth/select_outlet/presentation/select_outlet_page.dart';
-import 'package:pos/features/boot/presentation/boot_page.dart';
+import 'package:pos/features/boot/boot_page.dart';
 import 'package:pos/features/home/presentation/home_page.dart';
 import 'package:pos/features/settings/presentation/setting_page.dart';
 
