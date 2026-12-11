@@ -1,56 +1,91 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
 import 'package:pos/features/auth/login/presentation/bloc/login_bloc.dart';
+import 'package:pos/features/auth/login/presentation/bloc/login_event.dart';
 import 'package:pos/features/auth/login/presentation/bloc/login_state.dart';
+import 'package:pos/features/auth/login/presentation/views/login_compact_view.dart';
+import 'package:pos/features/auth/login/presentation/views/login_expanded_view.dart';
 import 'package:pos/features/auth/login/presentation/widgets/login_form_panel.dart';
-import 'package:pos/features/auth/login/presentation/widgets/login_left_panel.dart';
+import 'package:pos/shared/widgets/responsive/responsive_layout.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [BlocProvider(create: (_) => locator<LoginBloc>())],
+    return BlocProvider(
+      create: (_) => locator<LoginBloc>(),
       child: const _LoginView(),
     );
   }
 }
 
-class _LoginView extends StatelessWidget {
+class _LoginView extends StatefulWidget {
   const _LoginView();
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final isWide = constraints.maxWidth > 900;
-          if (isWide) {
-            return Row(
-              children: [
-                Expanded(child: const LoginLeftPanel()),
-                Expanded(
-                  child: LoginFormPanel(
-                    onLoginSuccess: (state) => _onSuccess(context, state),
-                  ),
-                ),
-              ],
-            );
-          }
-          // Mobile: stack form only
-          return LoginFormPanel(
-            onLoginSuccess: (state) => _onSuccess(context, state),
-          );
-        },
+  State<_LoginView> createState() => _LoginViewState();
+}
+
+class _LoginViewState extends State<_LoginView> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  bool _obscurePassword = true;
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  void _toggleObscurePassword() {
+    setState(() {
+      _obscurePassword = !_obscurePassword;
+    });
+  }
+
+  void _submit() {
+    if (!(_formKey.currentState?.validate() ?? false)) return;
+    context.read<LoginBloc>().add(
+      LoginSubmitted(
+        username: _emailController.text.trim(),
+        password: _passwordController.text,
       ),
     );
   }
 
-  void _onSuccess(BuildContext context, LoginSuccess state) {
-    context.go(AppRoutePaths.selectOutlet.path);
+  Widget _buildForm() {
+    return LoginFormPanel(
+      formKey: _formKey,
+      emailController: _emailController,
+      passwordController: _passwordController,
+      obscurePassword: _obscurePassword,
+      onToggleObscurePassword: _toggleObscurePassword,
+      onSubmit: _submit,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<LoginBloc, LoginState>(
+      listener: (context, state) {
+        if (state is LoginSuccess) {
+          TextInput.finishAutofillContext(shouldSave: true);
+          context.go(AppRoutePaths.selectOutlet.path);
+        }
+      },
+      child: Scaffold(
+        body: ResponsiveLayout(
+          compact: (_) => LoginCompactView(form: _buildForm()),
+          expanded: (_) => LoginExpandedView(form: _buildForm()),
+        ),
+      ),
+    );
   }
 }

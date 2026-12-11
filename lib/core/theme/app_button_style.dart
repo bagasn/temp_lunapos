@@ -3,7 +3,7 @@ import 'package:pos/generated/colors.gen.dart';
 
 abstract class AppButtonStyle {
   static const double borderRadiusSize = 8;
-  static const double buttonMinHeight = 42;
+  static const double buttonMinHeight = 48;
 
   static ElevatedButtonThemeData elevatedButtonThemeData =
       ElevatedButtonThemeData(

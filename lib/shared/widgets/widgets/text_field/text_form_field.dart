@@ -156,6 +156,12 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
     }
     double borderWidth = _isActive ? 1.5 : 1;
 
+    Widget? prefixValue = widget.prefix;
+    prefixValue ??= widget.prefixIcon;
+
+    Widget? suffixValue = widget.suffix;
+    suffixValue ??= widget.suffixIcon;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -171,72 +177,81 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
           ),
           constraints: widget.constraints,
           alignment: Alignment.center,
-          child: TextFormField(
-            focusNode: _focusNode,
-            controller: _controller,
-            keyboardType: widget.keyboardType,
-            textInputAction: widget.textInputAction,
-            textCapitalization: widget.textCapitalization,
-            style: widget.style,
-            textAlign: widget.textAlign,
-            textAlignVertical: widget.textAlignVertical,
-            readOnly: widget.readOnly,
-            autofocus: widget.autofocus,
-            obscuringCharacter: widget.obscuringCharacter,
-            obscureText: widget.obscureText,
-            autocorrect: widget.autocorrect,
-            enableSuggestions: widget.enableSuggestions,
-            maxLength: widget.maxLength,
-            buildCounter:
-                (
-                  context, {
-                  required currentLength,
-                  required isFocused,
-                  required maxLength,
-                }) {
-                  return null;
-                },
-            maxLines: widget.maxLines,
-            minLines: widget.minLines,
-            expands: widget.expands,
-            onChanged: widget.onChanged,
-            onEditingComplete: widget.onEditingComplete,
-            onFieldSubmitted: widget.onFieldSubmitted,
-            inputFormatters: widget.inputFormatters,
-            enabled: widget.enabled,
-            ignorePointers: widget.ignorePointers,
-            cursorColor: widget.cursorColor,
-            cursorWidth: widget.cursorWidth,
-            keyboardAppearance: widget.keyboardAppearance,
-            onTap: widget.onTap,
-            canRequestFocus: widget.canRequestFocus,
-            validator: (value) {
-              if (widget.validator != null) {
-                final result = widget.validator!(value);
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (prefixValue != null) _buildIcon(prefixValue),
+              Expanded(
+                child: TextFormField(
+                  focusNode: _focusNode,
+                  controller: _controller,
+                  keyboardType: widget.keyboardType,
+                  textInputAction: widget.textInputAction,
+                  textCapitalization: widget.textCapitalization,
+                  style: widget.style,
+                  textAlign: widget.textAlign,
+                  textAlignVertical: widget.textAlignVertical,
+                  readOnly: widget.readOnly,
+                  autofocus: widget.autofocus,
+                  obscuringCharacter: widget.obscuringCharacter,
+                  obscureText: widget.obscureText,
+                  autocorrect: widget.autocorrect,
+                  enableSuggestions: widget.enableSuggestions,
+                  maxLength: widget.maxLength,
+                  buildCounter:
+                      (
+                        context, {
+                        required currentLength,
+                        required isFocused,
+                        required maxLength,
+                      }) {
+                        return null;
+                      },
+                  maxLines: widget.maxLines,
+                  minLines: widget.minLines,
+                  expands: widget.expands,
+                  onChanged: widget.onChanged,
+                  onEditingComplete: widget.onEditingComplete,
+                  onFieldSubmitted: widget.onFieldSubmitted,
+                  inputFormatters: widget.inputFormatters,
+                  enabled: widget.enabled,
+                  ignorePointers: widget.ignorePointers,
+                  cursorColor: widget.cursorColor,
+                  cursorWidth: widget.cursorWidth,
+                  keyboardAppearance: widget.keyboardAppearance,
+                  onTap: widget.onTap,
+                  canRequestFocus: widget.canRequestFocus,
+                  validator: (value) {
+                    if (widget.validator != null) {
+                      final result = widget.validator!(value);
 
-                setState(() {
-                  _errorMsg = result;
-                });
-                return result;
-              }
+                      setState(() {
+                        _errorMsg = result;
+                      });
+                      return result;
+                    }
 
-              return null;
-            },
-            errorBuilder: (context, errorText) => SizedBox(),
-            onSaved: widget.onSaved,
-            decoration: InputDecoration(
-              label: widget.label?.copyWith(enabled: widget.enabled),
-              border: InputBorder.none,
-              hintText: widget.hintText,
-              hintStyle: TextTheme.of(
-                mContext,
-              ).bodyLarge?.copyWith(color: AppColors.charcoal500),
-              prefix: widget.prefix,
-              prefixIcon: widget.prefixIcon,
-              suffix: widget.suffix,
-              suffixIcon: widget.suffixIcon,
-            ),
-            autofillHints: widget.autofillHints,
+                    return null;
+                  },
+                  errorBuilder: (context, errorText) => SizedBox(),
+                  onSaved: widget.onSaved,
+                  decoration: InputDecoration(
+                    label: widget.label?.copyWith(enabled: widget.enabled),
+                    border: InputBorder.none,
+                    hintText: widget.hintText,
+                    hintStyle: TextTheme.of(
+                      mContext,
+                    ).bodyLarge?.copyWith(color: AppColors.charcoal500),
+                    // prefix: widget.prefix,
+                    // prefixIcon: widget.prefixIcon,
+                    // suffix: widget.suffix,
+                    // suffixIcon: widget.suffixIcon,
+                  ),
+                  autofillHints: widget.autofillHints,
+                ),
+              ),
+              if (suffixValue != null) _buildIcon(suffixValue),
+            ],
           ),
         ),
         Padding(
@@ -312,6 +327,13 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         textAlign: TextAlign.start,
         style: TextStyle(color: color, fontSize: 12),
       ),
+    );
+  }
+
+  Widget _buildIcon(Widget icon) {
+    return IconTheme(
+      data: IconThemeData(size: 24, color: AppColors.charcoal800),
+      child: icon,
     );
   }
 }
