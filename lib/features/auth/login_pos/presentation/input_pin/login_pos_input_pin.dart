@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
 import 'package:pos/features/auth/login_pos/presentation/input_pin/bloc/login_pos_user_bloc.dart';
@@ -68,8 +69,14 @@ class _LoginPosInputPinViewState extends State<_LoginPosInputPinView> {
 
   @override
   Widget build(BuildContext mContext) {
-    return BlocConsumer<LoginPosUserBloc, LoginPosUserState>(
+    return BlocListener<LoginPosUserBloc, LoginPosUserState>(
       listener: (context, state) {
+        if (state is LoginPosUserLoading) {
+          context.loaderOverlay.show();
+        } else if (context.loaderOverlay.visible) {
+          context.loaderOverlay.hide();
+        }
+
         if (state is LoginPosUserSuccess) {
           context.go(AppRoutePaths.home.path);
         } else if (state is LoginPosUserError) {
@@ -83,48 +90,33 @@ class _LoginPosInputPinViewState extends State<_LoginPosInputPinView> {
           );
         }
       },
-      builder: (context, state) {
-        return Stack(
+      child: Scaffold(
+        backgroundColor: AppColors.primary,
+        body: Row(
           children: [
-            Scaffold(
-              backgroundColor: AppColors.primary,
-              body: Row(
-                children: [
-                  // ─── Left Panel: Avatar + PIN dots ──────────────────────────
-                  Expanded(
-                    child: _LeftPanel(
-                      fullName: widget.fullName,
-                      enteredDigits: _pin.length,
-                      pinLength: _pinLength,
-                    ),
-                  ),
-
-                  // ─── Vertical Divider ────────────────────────────────────────
-                  VerticalDivider(
-                    width: 1,
-                    thickness: 1,
-                    color: Colors.white.withValues(alpha: 0.15),
-                  ),
-
-                  // ─── Right Panel: PIN Keyboard ───────────────────────────────
-                  Expanded(
-                    child: PinKeyboardWidget(onKeyPressed: _onKeyPressed),
-                  ),
-                ],
+            // ─── Left Panel: Avatar + PIN dots ──────────────────────────
+            Expanded(
+              child: _LeftPanel(
+                fullName: widget.fullName,
+                enteredDigits: _pin.length,
+                pinLength: _pinLength,
               ),
             ),
 
-            // ─── Full-screen Loading Overlay ───────────────────────────────────
-            if (state is LoginPosUserLoading)
-              Container(
-                color: Colors.black.withValues(alpha: 0.5),
-                child: const Center(
-                  child: CircularProgressIndicator(color: Colors.white),
-                ),
-              ),
+            // ─── Vertical Divider ────────────────────────────────────────
+            VerticalDivider(
+              width: 1,
+              thickness: 1,
+              color: Colors.white.withValues(alpha: 0.15),
+            ),
+
+            // ─── Right Panel: PIN Keyboard ───────────────────────────────
+            Expanded(
+              child: PinKeyboardWidget(onKeyPressed: _onKeyPressed),
+            ),
           ],
-        );
-      },
+        ),
+      ),
     );
   }
 }

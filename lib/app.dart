@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/local_storage/session_manager.dart';
 import 'package:pos/core/navigation/app_router.dart';
 import 'package:pos/core/theme/app_theme.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/shared/services/language_service.dart';
+import 'package:pos/shared/widgets/widgets/app_loading_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
 
@@ -50,6 +52,14 @@ class _LunaposAppState extends State<LunaposApp> {
         theme: AppTheme.lightTheme,
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
+        builder: (context, child) {
+          return GlobalLoaderOverlay(
+            overlayColor: Colors.black.withValues(alpha: 0.45),
+            overlayWidgetBuilder: (progress) =>
+                AppLoadingWidget(progress: progress),
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
         locale: mContext.watch<LanguageService>().currentLocale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: LanguageService.supportedLocales,

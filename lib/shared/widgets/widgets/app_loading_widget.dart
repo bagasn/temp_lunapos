@@ -10,36 +10,39 @@ class AppLoadingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tr = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
-    String message = 'Mohon Tunggu...';
-    if (progress != null && progress is String) {
-      message = progress;
+    String message = l10n?.txt_pleaseWait ?? 'Mohon Tunggu...';
+    if (progress is String && (progress as String).trim().isNotEmpty) {
+      message = progress as String;
     }
 
-    return Center(
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-        decoration: BoxDecoration(
-          color: AppColors.backgroundWhite,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        constraints: BoxConstraints(maxWidth: 250),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Assets.images.gifLoading.image(width: 82, height: 82),
-            SizedBox(height: 16),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: TextTheme.of(context).bodyLarge?.copyWith(
-                color: AppColors.primary,
-                fontWeight: FontWeight.w500,
+    return Material(
+      type: MaterialType.transparency,
+      child: Center(
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+          decoration: BoxDecoration(
+            color: AppColors.backgroundWhite,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          constraints: const BoxConstraints(maxWidth: 250),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Assets.images.gifLoading.image(width: 82, height: 82),
+              const SizedBox(height: 16),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: TextTheme.of(context).bodyLarge?.copyWith(
+                  color: AppColors.primary,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

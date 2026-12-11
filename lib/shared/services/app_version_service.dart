@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/network/api_endpoints.dart';
@@ -26,6 +27,9 @@ class AppVersionService {
     }
 
     if (baseVersion.isEmpty) return '';
-    return Env.isDev ? '$baseVersion-dev' : baseVersion;
+    if (kIsWeb) {
+      return Env.isDev ? '$baseVersion-dev' : baseVersion;
+    }
+    return baseVersion;
   }
 }

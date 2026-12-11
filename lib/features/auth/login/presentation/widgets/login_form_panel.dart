@@ -175,16 +175,7 @@ class LoginFormPanel extends StatelessWidget {
                 // Sign In button (styled via AppTheme.elevatedButtonTheme)
                 ElevatedButton(
                   onPressed: isLoading ? null : onSubmit,
-                  child: isLoading
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.textWhite,
-                          ),
-                        )
-                      : Text(l10n.txt_login),
+                  child: Text(l10n.txt_login),
                 ),
 
                 const SizedBox(height: 16),

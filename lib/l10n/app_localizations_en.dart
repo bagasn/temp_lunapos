@@ -528,4 +528,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String txt_appVersion(String version) {
     return 'Version $version';
   }
+
+  @override
+  String get txt_pleaseWait => 'Please Wait...';
 }

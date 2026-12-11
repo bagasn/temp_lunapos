@@ -517,7 +517,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get lbl_username => 'Username';
 
   @override
-  String get hint_inputUsername => 'Masukkan email atau username Anda';
+  String get hint_inputUsername => 'Masukkan email atau username anda';
 
   @override
   String get err_fieldRequired => 'Field ini wajib diisi';
@@ -529,4 +529,7 @@ class AppLocalizationsId extends AppLocalizations {
   String txt_appVersion(String version) {
     return 'Versi $version';
   }
+
+  @override
+  String get txt_pleaseWait => 'Mohon Tunggu...';
 }

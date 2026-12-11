@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
 import 'package:pos/features/auth/login/presentation/bloc/login_bloc.dart';
@@ -91,6 +92,12 @@ class _LoginViewState extends State<_LoginView> {
   Widget build(BuildContext context) {
     return BlocListener<LoginBloc, LoginState>(
       listener: (context, state) {
+        if (state is LoginLoading) {
+          context.loaderOverlay.show();
+        } else if (context.loaderOverlay.visible) {
+          context.loaderOverlay.hide();
+        }
+
         if (state is LoginSuccess) {
           TextInput.finishAutofillContext(shouldSave: true);
           context.go(AppRoutePaths.selectOutlet.path);

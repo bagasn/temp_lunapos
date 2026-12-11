@@ -1097,7 +1097,7 @@ abstract class AppLocalizations {
   /// Username or email input placeholder on login form
   ///
   /// In id, this message translates to:
-  /// **'Masukkan email atau username Anda'**
+  /// **'Masukkan email atau username anda'**
   String get hint_inputUsername;
 
   /// Validation error when a required field is empty
@@ -1117,6 +1117,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Versi {version}'**
   String txt_appVersion(String version);
+
+  /// Default loading message for fullscreen loader overlay
+  ///
+  /// In id, this message translates to:
+  /// **'Mohon Tunggu...'**
+  String get txt_pleaseWait;
 }
 
 class _AppLocalizationsDelegate

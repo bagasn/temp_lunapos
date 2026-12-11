@@ -469,5 +469,9 @@
         "type": "String"
       }
     }
+  },
+  "txt_pleaseWait": "Please Wait...",
+  "@txt_pleaseWait": {
+    "description": "Default loading message for fullscreen loader overlay"
   }
 }

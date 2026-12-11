@@ -24,6 +24,9 @@ class SelectOutletPage extends StatelessWidget {
       child: BlocListener<AuthOutletBloc, AuthOutletState>(
         listener: (context, state) {
           if (state is AuthOutletTokenSuccess) {
+            if (context.loaderOverlay.visible) {
+              context.loaderOverlay.hide();
+            }
             context.go(AppRoutePaths.loginPos.path);
           }
         },
@@ -42,7 +45,7 @@ class _SelectOutletView extends StatelessWidget {
       listener: (context, state) {
         if (state is AuthOutletTokenFetching) {
           context.loaderOverlay.show();
-        } else {
+        } else if (context.loaderOverlay.visible) {
           context.loaderOverlay.hide();
         }
       },
@@ -181,25 +184,6 @@ class _SelectOutletView extends StatelessWidget {
                 ),
               );
             },
-          );
-        }
-        if (state is AuthOutletTokenFetching) {
-          return const Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircularProgressIndicator(color: Colors.white),
-                SizedBox(height: 16),
-                Text(
-                  'Memilih outlet...',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontFamily: 'Inter',
-                    fontSize: 16,
-                  ),
-                ),
-              ],
-            ),
           );
         }
         if (state is AuthOutletFailure) {

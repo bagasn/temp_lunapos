@@ -226,3 +226,19 @@ class _MyState extends State<MyWidget> {
   }
 }
 ```
+
+---
+
+## Loading State Rules (`loader_overlay` & `AppLoadingWidget`)
+
+### Default: Fullscreen Global Loader Overlay (Proses Krusial)
+- **Secara default**, setiap proses/aksi krusial (mis. login, pilih outlet, verifikasi PIN, simpan/hapus data, pembayaran, koneksi/cetak printer, sinkronisasi) **WAJIB** menggunakan fullscreen `GlobalLoaderOverlay` yang sudah dikonfigurasi di `lib/app.dart` dengan widget `AppLoadingWidget` (`lib/shared/widgets/widgets/app_loading_widget.dart`) agar pengguna tidak dapat melakukan aksi lain selama proses berlangsung.
+- Panggil `context.loaderOverlay.show()` (atau `context.loaderOverlay.show(progress: 'Pesan kustom')`) saat state loading dimulai, dan selalu tutup dengan `if (context.loaderOverlay.visible) context.loaderOverlay.hide();` saat proses selesai/gagal serta **sebelum** melakukan navigasi route.
+- **Jangan** membuat wrapper `LoaderOverlay(...)` lokal baru di halaman atau dialog (cukup gunakan `GlobalLoaderOverlay` dari `lib/app.dart`), dan **jangan** menambah spinner ganda di dalam tombol jika fullscreen overlay sudah aktif (cukup disable tombolnya).
+
+### Pengecualian (Excluded — Gunakan Loading Inline)
+Loading berikut **tidak** boleh menggunakan fullscreen `GlobalLoaderOverlay` agar tidak memblokir interaksi halaman:
+- Loading data list atau grid (mis. daftar outlet, daftar user POS, daftar produk, daftar transaksi).
+- Pagination / infinite scroll dan live search / filter.
+- Initial load data tampilan tab/section (mis. tab Settings) yang bukan aksi mutasi krusial.
+
