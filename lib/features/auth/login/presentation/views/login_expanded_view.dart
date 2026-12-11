@@ -4,14 +4,19 @@ import 'package:pos/features/auth/login/presentation/widgets/login_left_panel.da
 
 class LoginExpandedView extends StatelessWidget {
   final Widget form;
+  final String appVersion;
 
-  const LoginExpandedView({super.key, required this.form});
+  const LoginExpandedView({
+    super.key,
+    required this.form,
+    this.appVersion = '',
+  });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(child: LoginLeftPanel()),
+        Expanded(child: LoginLeftPanel(appVersion: appVersion)),
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {

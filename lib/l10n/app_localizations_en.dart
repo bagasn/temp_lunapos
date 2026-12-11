@@ -523,4 +523,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get err_passwordRequired => 'Password is required';
+
+  @override
+  String txt_appVersion(String version) {
+    return 'Version $version';
+  }
 }

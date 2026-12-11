@@ -524,4 +524,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get err_passwordRequired => 'Kata sandi wajib diisi';
+
+  @override
+  String txt_appVersion(String version) {
+    return 'Versi $version';
+  }
 }

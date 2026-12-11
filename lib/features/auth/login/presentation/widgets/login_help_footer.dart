@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pos/features/auth/login/presentation/widgets/auth_language_selector.dart';
 import 'package:pos/generated/colors.gen.dart';
 import 'package:pos/l10n/app_localizations.dart';
 
@@ -26,6 +27,8 @@ class LoginHelpFooter extends StatelessWidget {
             label: Text(l10n.btn_needHelp),
             style: TextButton.styleFrom(foregroundColor: AppColors.textLight),
           ),
+          const Spacer(),
+          const AuthLanguageSelector(),
         ],
       ),
     );

@@ -10,6 +10,7 @@ import 'package:pos/features/auth/login/presentation/bloc/login_state.dart';
 import 'package:pos/features/auth/login/presentation/views/login_compact_view.dart';
 import 'package:pos/features/auth/login/presentation/views/login_expanded_view.dart';
 import 'package:pos/features/auth/login/presentation/widgets/login_form_panel.dart';
+import 'package:pos/shared/services/app_version_service.dart';
 import 'package:pos/shared/widgets/responsive/responsive_layout.dart';
 
 class LoginPage extends StatelessWidget {
@@ -36,6 +37,21 @@ class _LoginViewState extends State<_LoginView> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscurePassword = true;
+  String _appVersion = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAppVersion();
+  }
+
+  Future<void> _loadAppVersion() async {
+    final version = await AppVersionService.getAppVersion();
+    if (!mounted || version.isEmpty) return;
+    setState(() {
+      _appVersion = version;
+    });
+  }
 
   @override
   void dispose() {
@@ -82,8 +98,14 @@ class _LoginViewState extends State<_LoginView> {
       },
       child: Scaffold(
         body: ResponsiveLayout(
-          compact: (_) => LoginCompactView(form: _buildForm()),
-          expanded: (_) => LoginExpandedView(form: _buildForm()),
+          compact: (_) => LoginCompactView(
+            form: _buildForm(),
+            appVersion: _appVersion,
+          ),
+          expanded: (_) => LoginExpandedView(
+            form: _buildForm(),
+            appVersion: _appVersion,
+          ),
         ),
       ),
     );

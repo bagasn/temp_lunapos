@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/local_storage/session_manager.dart';
@@ -15,9 +14,9 @@ class Application extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => locator<LanguageService>(),
-      child: LunaposApp(),
+    return ChangeNotifierProvider.value(
+      value: locator<LanguageService>(),
+      child: const LunaposApp(),
     );
   }
 }
@@ -41,7 +40,7 @@ class _LunaposAppState extends State<LunaposApp> {
   @override
   Widget build(BuildContext mContext) {
     return ToastificationWrapper(
-      config: ToastificationConfig(
+      config: const ToastificationConfig(
         alignment: Alignment.topCenter,
         maxToastLimit: 1,
         animationDuration: Duration(milliseconds: 200),
@@ -52,24 +51,23 @@ class _LunaposAppState extends State<LunaposApp> {
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
         locale: mContext.watch<LanguageService>().currentLocale,
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: const [
-          Locale('id'), // Indonesian
-          Locale('en'), // English
-        ],
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: LanguageService.supportedLocales,
         localeResolutionCallback: (locale, supportedLocales) {
-          if (locale == null) return const Locale('id');
+          if (locale == null) return LanguageService.localeEN;
           for (final supportedLocale in supportedLocales) {
-            if (supportedLocale.languageCode == locale.languageCode) {
+            if (supportedLocale.languageCode == locale.languageCode &&
+                supportedLocale.countryCode == locale.countryCode) {
               return supportedLocale;
             }
           }
-          return const Locale('id');
+          for (final supportedLocale in supportedLocales) {
+            if (supportedLocale.languageCode == locale.languageCode &&
+                supportedLocale.countryCode == null) {
+              return supportedLocale;
+            }
+          }
+          return LanguageService.localeEN;
         },
       ),
     );

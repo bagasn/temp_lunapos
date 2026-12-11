@@ -1111,6 +1111,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Kata sandi wajib diisi'**
   String get err_passwordRequired;
+
+  /// Application version display text
+  ///
+  /// In id, this message translates to:
+  /// **'Versi {version}'**
+  String txt_appVersion(String version);
 }
 
 class _AppLocalizationsDelegate

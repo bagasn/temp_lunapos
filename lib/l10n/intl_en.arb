@@ -460,5 +460,14 @@
   "err_fieldRequired": "This field is required",
   "@err_fieldRequired": {"description": "Validation error when a required field is empty"},
   "err_passwordRequired": "Password is required",
-  "@err_passwordRequired": {"description": "Validation error when password field is empty"}
+  "@err_passwordRequired": {"description": "Validation error when password field is empty"},
+  "txt_appVersion": "Version {version}",
+  "@txt_appVersion": {
+    "description": "Application version display text",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -4,7 +4,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:pos/app.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/firebase/firebase_options_dev.dart';
-import 'package:pos/shared/services/language_service.dart';
+import 'package:pos/default_configuration.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -12,7 +12,7 @@ void main() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   await configureDependencies(Env.prod);
-  await locator<LanguageService>().initLocale();
+  await checkAndSetDeviceLocale();
 
   runApp(const Application());
 }

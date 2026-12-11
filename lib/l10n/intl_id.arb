@@ -670,7 +670,7 @@
   "@lbl_username": {
     "description": "Username field label on login form"
   },
-  "hint_inputUsername": "Masukkan email atau username Anda",
+  "hint_inputUsername": "Masukkan email atau username anda",
   "@hint_inputUsername": {
     "description": "Username or email input placeholder on login form"
   },
@@ -681,5 +681,14 @@
   "err_passwordRequired": "Kata sandi wajib diisi",
   "@err_passwordRequired": {
     "description": "Validation error when password field is empty"
+  },
+  "txt_appVersion": "Versi {version}",
+  "@txt_appVersion": {
+    "description": "Application version display text",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
   }
 }
