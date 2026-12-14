@@ -27,6 +27,23 @@ target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION_MINOR=${FLUTT
 target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION_PATCH=${FLUTTER_VERSION_PATCH}")
 target_compile_definitions(${BINARY_NAME} PRIVATE "FLUTTER_VERSION_BUILD=${FLUTTER_VERSION_BUILD}")
 
+# Resolve dev vs prod display name from --dart-define=APP_FLAVOR=dev (base64: QVBQX0ZMQVZPUj1kZXY=)
+# or explicit -DAPP_FLAVOR=dev CMake variable.
+set(LUNA_IS_DEV FALSE)
+if(DEFINED APP_FLAVOR AND APP_FLAVOR STREQUAL "dev")
+  set(LUNA_IS_DEV TRUE)
+elseif(DEFINED DART_DEFINES AND DART_DEFINES MATCHES "QVBQX0ZMQVZPUj1kZXY=")
+  set(LUNA_IS_DEV TRUE)
+endif()
+
+if(LUNA_IS_DEV)
+  target_compile_definitions(${BINARY_NAME} PRIVATE "APP_DISPLAY_NAME=\"Dev Luna POS\"")
+  target_compile_definitions(${BINARY_NAME} PRIVATE "APP_DISPLAY_NAME_WIDE=L\"DEV Luna POS\"")
+else()
+  target_compile_definitions(${BINARY_NAME} PRIVATE "APP_DISPLAY_NAME=\"Luna POS\"")
+  target_compile_definitions(${BINARY_NAME} PRIVATE "APP_DISPLAY_NAME_WIDE=L\"Luna POS\"")
+endif()
+
 # Disable Windows macros that collide with C++ standard library functions.
 target_compile_definitions(${BINARY_NAME} PRIVATE "NOMINMAX")
 

@@ -72,6 +72,10 @@ IDI_APP_ICON            ICON                    "resources\\app_icon.ico"
 #define VERSION_AS_STRING "1.0.0"
 #endif
 
+#if !defined(APP_DISPLAY_NAME)
+#define APP_DISPLAY_NAME "Luna POS"
+#endif
+
 VS_VERSION_INFO VERSIONINFO
  FILEVERSION VERSION_AS_NUMBER
  PRODUCTVERSION VERSION_AS_NUMBER
@@ -89,13 +93,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "id.lunapos" "\0"
-            VALUE "FileDescription", "pos" "\0"
+            VALUE "CompanyName", "PT LUNA Aplikasi Indonesia" "\0"
+            VALUE "FileDescription", APP_DISPLAY_NAME "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "pos" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 id.lunapos. All rights reserved." "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 PT LUNA Aplikasi Indonesia. All rights reserved." "\0"
             VALUE "OriginalFilename", "pos.exe" "\0"
-            VALUE "ProductName", "pos" "\0"
+            VALUE "ProductName", APP_DISPLAY_NAME "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

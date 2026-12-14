@@ -9,7 +9,14 @@ import 'package:pos/default_configuration.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: 'envs/prod.env');
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } on UnsupportedError catch (e) {
+    debugPrint('[Firebase] Skipping initialization on this platform: $e');
+  }
 
   await configureDependencies(Env.prod);
   await checkAndSetDeviceLocale();

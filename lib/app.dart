@@ -48,7 +48,7 @@ class _LunaposAppState extends State<LunaposApp> {
         animationDuration: Duration(milliseconds: 200),
       ),
       child: MaterialApp.router(
-        title: 'Luna POS',
+        title: Env.isDev ? 'Luna POS Dev' : 'Luna POS',
         theme: AppTheme.lightTheme,
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
