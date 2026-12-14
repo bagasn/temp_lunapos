@@ -2,6 +2,50 @@ targets:
   $default:
     builders:
       drift_dev:
+        generate_for:
+          include:
+            - lib/core/database/**
+          exclude:
+            - "**/*.g.dart"
+            - "**/*.types.temp.dart"
         options:
           store_date_time_values_as_text: true
           case_from_dart_to_sql: camelCase
+
+      injectable_generator:injectable_config_builder:
+        generate_for:
+          include:
+            - lib/core/di/injection_container.dart
+
+      injectable_generator:injectable_builder:
+        generate_for:
+          include:
+            - lib/**.dart
+          exclude:
+            - "**/*.g.dart"
+            - "**/*.gen.dart"
+            - "**/*.config.dart"
+            - "**/*.types.temp.dart"
+            - lib/core/database/tables/**
+
+      json_serializable:
+        generate_for:
+          include:
+            - lib/**.dart
+          exclude:
+            - "**/*.g.dart"
+            - "**/*.gen.dart"
+            - "**/*.config.dart"
+            - "**/*.types.temp.dart"
+            - lib/core/database/**
+
+      retrofit_generator:
+        generate_for:
+          include:
+            - lib/**.dart
+          exclude:
+            - "**/*.g.dart"
+            - "**/*.gen.dart"
+            - "**/*.config.dart"
+            - "**/*.types.temp.dart"
+            - lib/core/database/**

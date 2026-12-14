@@ -213,6 +213,35 @@ Win32Window::MessageHandler(HWND hwnd,
       }
       return 0;
 
+    case WM_GETMINMAXINFO: {
+      if (min_size_.width > 0 || min_size_.height > 0) {
+        auto* mmi = reinterpret_cast<MINMAXINFO*>(lparam);
+        HMONITOR monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
+        UINT dpi = FlutterDesktopGetDpiForMonitor(monitor);
+        double scale_factor = dpi / 96.0;
+
+        RECT rect = {
+            0, 0,
+            static_cast<LONG>(
+                Scale(static_cast<int>(min_size_.width), scale_factor)),
+            static_cast<LONG>(
+                Scale(static_cast<int>(min_size_.height), scale_factor))};
+        DWORD style = static_cast<DWORD>(GetWindowLongPtr(hwnd, GWL_STYLE));
+        DWORD ex_style =
+            static_cast<DWORD>(GetWindowLongPtr(hwnd, GWL_EXSTYLE));
+        AdjustWindowRectEx(&rect, style, FALSE, ex_style);
+
+        if (min_size_.width > 0) {
+          mmi->ptMinTrackSize.x = rect.right - rect.left;
+        }
+        if (min_size_.height > 0) {
+          mmi->ptMinTrackSize.y = rect.bottom - rect.top;
+        }
+        return 0;
+      }
+      break;
+    }
+
     case WM_DWMCOLORIZATIONCOLORCHANGED:
       UpdateTheme(hwnd);
       return 0;
@@ -261,6 +290,39 @@ HWND Win32Window::GetHandle() {
 
 void Win32Window::SetQuitOnClose(bool quit_on_close) {
   quit_on_close_ = quit_on_close;
+}
+
+void Win32Window::SetMinSize(const Size& min_size) {
+  min_size_ = min_size;
+}
+
+void Win32Window::Center() {
+  if (!window_handle_) {
+    return;
+  }
+  HMONITOR monitor = MonitorFromWindow(window_handle_, MONITOR_DEFAULTTONEAREST);
+  MONITORINFO monitor_info{};
+  monitor_info.cbSize = sizeof(MONITORINFO);
+  if (!GetMonitorInfo(monitor, &monitor_info)) {
+    return;
+  }
+  RECT window_rect{};
+  if (!GetWindowRect(window_handle_, &window_rect)) {
+    return;
+  }
+  const RECT& work = monitor_info.rcWork;
+  LONG window_width = window_rect.right - window_rect.left;
+  LONG window_height = window_rect.bottom - window_rect.top;
+  LONG x = work.left + (work.right - work.left - window_width) / 2;
+  LONG y = work.top + (work.bottom - work.top - window_height) / 2;
+  if (x < work.left) {
+    x = work.left;
+  }
+  if (y < work.top) {
+    y = work.top;
+  }
+  SetWindowPos(window_handle_, nullptr, x, y, 0, 0,
+               SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
 bool Win32Window::OnCreate() {

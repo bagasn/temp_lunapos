@@ -29,7 +29,7 @@ abstract class DioModule {
   );
 
   @Named('basicDio')
-  @singleton
+  @lazySingleton
   Dio basicDio(LocaleInterceptor localeInterceptor) {
     final dio = Dio(_options());
     dio.interceptors.add(localeInterceptor);
@@ -38,7 +38,7 @@ abstract class DioModule {
   }
 
   @Named('authDio')
-  @singleton
+  @lazySingleton
   Dio authDio(
     AuthPreferences authSession,
     LocaleInterceptor localeInterceptor,
@@ -53,7 +53,7 @@ abstract class DioModule {
   }
 
   @Named('lunaoneDio')
-  @singleton
+  @lazySingleton
   Dio lunaoneDio(
     AuthPreferences authSession,
     LocaleInterceptor localeInterceptor,
