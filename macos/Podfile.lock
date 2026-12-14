@@ -1,0 +1,22 @@
+PODS:
+  - FlutterMacOS (1.0.0)
+  - thermal_printer_flutter (0.0.1):
+    - FlutterMacOS
+
+DEPENDENCIES:
+  - FlutterMacOS (from `Flutter/ephemeral`)
+  - thermal_printer_flutter (from `Flutter/ephemeral/.symlinks/plugins/thermal_printer_flutter/macos`)
+
+EXTERNAL SOURCES:
+  FlutterMacOS:
+    :path: Flutter/ephemeral
+  thermal_printer_flutter:
+    :path: Flutter/ephemeral/.symlinks/plugins/thermal_printer_flutter/macos
+
+SPEC CHECKSUMS:
+  FlutterMacOS: c232990155153907050900a2e175c7773903ba4e
+  thermal_printer_flutter: 3d878804abab4c2d10d491ccab389094597fbab7
+
+PODFILE CHECKSUM: ab3799a8bc938380a1fd5831eb02b19f855cbab9
+
+COCOAPODS: 1.16.2
