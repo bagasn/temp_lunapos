@@ -21,7 +21,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txt_email => 'Email';
 
   @override
-  String get hint_email => 'Cth: joe@mail.com';
+  String get hint_email => 'e.g. joe@mail.com';
 
   @override
   String get txt_password => 'Kata Sandi';
@@ -531,4 +531,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get txt_pleaseWait => 'Please Wait...';
+
+  @override
+  String get title_forgotPassword => 'Forgot your password?';
+
+  @override
+  String get desc_forgotPassword =>
+      'To reset your password, enter the email address you use to log in to Luna. A link will be sent to your email to reset your password';
+
+  @override
+  String get btn_sendLink => 'Send link';
+
+  @override
+  String get err_invalidEmail => 'Invalid email address';
+
+  @override
+  String get msg_forgotPasswordSuccess =>
+      'Password reset link has been sent to your email';
+
+  @override
+  String get err_openUrlFailed => 'Failed to open link';
+
+  @override
+  String get title_register => 'Create Account';
+
+  @override
+  String get err_emailNotRegistered => 'Email is not registered';
+
+  @override
+  String get err_forgotPasswordFailed => 'Failed to send password reset link';
 }

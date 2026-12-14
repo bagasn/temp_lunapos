@@ -532,4 +532,33 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get txt_pleaseWait => 'Mohon Tunggu...';
+
+  @override
+  String get title_forgotPassword => 'Lupa password anda?';
+
+  @override
+  String get desc_forgotPassword =>
+      'Untuk mereset password Anda, masukkan alamat email yang Anda gunakan untuk login ke Luna. Link akan dikirim melalui email yang Anda gunakan untuk mengatur ulang password Anda';
+
+  @override
+  String get btn_sendLink => 'Kirim link';
+
+  @override
+  String get err_invalidEmail => 'Alamat email tidak valid';
+
+  @override
+  String get msg_forgotPasswordSuccess =>
+      'Link reset password telah dikirim ke email Anda';
+
+  @override
+  String get err_openUrlFailed => 'Gagal membuka tautan';
+
+  @override
+  String get title_register => 'Buat Akun';
+
+  @override
+  String get err_emailNotRegistered => 'Email tidak terdaftar';
+
+  @override
+  String get err_forgotPasswordFailed => 'Gagal mengirim link reset password';
 }

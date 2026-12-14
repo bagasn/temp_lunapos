@@ -6,6 +6,11 @@ enum AppRoutePaths {
   loginPosInputPin(path: '/auth/pos-user/pin', navigationPath: 'pin'),
   loginPos(path: '/auth/pos-user', navigationPath: 'pos-user'),
   selectOutlet(path: '/auth/select-outlet', navigationPath: 'select-outlet'),
+  forgotPassword(
+    path: '/auth/forgot-password',
+    navigationPath: 'forgot-password',
+  ),
+  register(path: '/auth/register', navigationPath: 'register'),
   login(path: '/auth', navigationPath: '/auth'),
   welcome(path: '/', navigationPath: '/');
 

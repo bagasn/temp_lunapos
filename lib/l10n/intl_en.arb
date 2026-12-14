@@ -473,5 +473,45 @@
   "txt_pleaseWait": "Please Wait...",
   "@txt_pleaseWait": {
     "description": "Default loading message for fullscreen loader overlay"
+  },
+  "hint_email": "e.g. joe@mail.com",
+  "@hint_email": {
+    "description": "Email placeholder"
+  },
+  "title_forgotPassword": "Forgot your password?",
+  "@title_forgotPassword": {
+    "description": "Forgot password page heading"
+  },
+  "desc_forgotPassword": "To reset your password, enter the email address you use to log in to Luna. A link will be sent to your email to reset your password",
+  "@desc_forgotPassword": {
+    "description": "Forgot password instruction description"
+  },
+  "btn_sendLink": "Send link",
+  "@btn_sendLink": {
+    "description": "Send password reset link button"
+  },
+  "err_invalidEmail": "Invalid email address",
+  "@err_invalidEmail": {
+    "description": "Invalid email validation error message"
+  },
+  "msg_forgotPasswordSuccess": "Password reset link has been sent to your email",
+  "@msg_forgotPasswordSuccess": {
+    "description": "Success message after password reset link is sent"
+  },
+  "err_openUrlFailed": "Failed to open link",
+  "@err_openUrlFailed": {
+    "description": "Error message when opening an external URL fails"
+  },
+  "title_register": "Create Account",
+  "@title_register": {
+    "description": "Create account page title"
+  },
+  "err_emailNotRegistered": "Email is not registered",
+  "@err_emailNotRegistered": {
+    "description": "Error message when the submitted email is not registered on the server"
+  },
+  "err_forgotPasswordFailed": "Failed to send password reset link",
+  "@err_forgotPasswordFailed": {
+    "description": "Fallback error message when forgot password request fails"
   }
 }

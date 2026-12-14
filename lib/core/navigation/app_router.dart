@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/local_storage/session_manager.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
+import 'package:pos/features/auth/forgot_password/presentation/forgot_password_page.dart';
 import 'package:pos/features/auth/login/presentation/login_page.dart';
 import 'package:pos/features/auth/login_pos/presentation/input_pin/login_pos_input_pin.dart';
 import 'package:pos/features/auth/login_pos/presentation/select_user/login_pos_user_page.dart';
+import 'package:pos/features/auth/register/presentation/register_page.dart';
 import 'package:pos/features/auth/select_outlet/presentation/select_outlet_page.dart';
 import 'package:pos/features/boot/boot_page.dart';
 import 'package:pos/features/home/presentation/home_page.dart';
@@ -64,6 +66,14 @@ GoRouter createAppRouter(SessionManager sessionManager) {
         path: AppRoutePaths.login.navigationPath,
         builder: (context, state) => const LoginPage(),
         routes: [
+          GoRoute(
+            path: AppRoutePaths.forgotPassword.navigationPath,
+            builder: (context, state) => const ForgotPasswordPage(),
+          ),
+          GoRoute(
+            path: AppRoutePaths.register.navigationPath,
+            builder: (context, state) => const RegisterPage(),
+          ),
           GoRoute(
             path: AppRoutePaths.selectOutlet.navigationPath,
             builder: (context, state) => const SelectOutletPage(),

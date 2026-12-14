@@ -694,5 +694,41 @@
   "txt_pleaseWait": "Mohon Tunggu...",
   "@txt_pleaseWait": {
     "description": "Default loading message for fullscreen loader overlay"
+  },
+  "title_forgotPassword": "Lupa password anda?",
+  "@title_forgotPassword": {
+    "description": "Forgot password page heading"
+  },
+  "desc_forgotPassword": "Untuk mereset password Anda, masukkan alamat email yang Anda gunakan untuk login ke Luna. Link akan dikirim melalui email yang Anda gunakan untuk mengatur ulang password Anda",
+  "@desc_forgotPassword": {
+    "description": "Forgot password instruction description"
+  },
+  "btn_sendLink": "Kirim link",
+  "@btn_sendLink": {
+    "description": "Send password reset link button"
+  },
+  "err_invalidEmail": "Alamat email tidak valid",
+  "@err_invalidEmail": {
+    "description": "Invalid email validation error message"
+  },
+  "msg_forgotPasswordSuccess": "Link reset password telah dikirim ke email Anda",
+  "@msg_forgotPasswordSuccess": {
+    "description": "Success message after password reset link is sent"
+  },
+  "err_openUrlFailed": "Gagal membuka tautan",
+  "@err_openUrlFailed": {
+    "description": "Error message when opening an external URL fails"
+  },
+  "title_register": "Buat Akun",
+  "@title_register": {
+    "description": "Create account page title"
+  },
+  "err_emailNotRegistered": "Email tidak terdaftar",
+  "@err_emailNotRegistered": {
+    "description": "Error message when the submitted email is not registered on the server"
+  },
+  "err_forgotPasswordFailed": "Gagal mengirim link reset password",
+  "@err_forgotPasswordFailed": {
+    "description": "Fallback error message when forgot password request fails"
   }
 }

@@ -21,12 +21,14 @@ class AppLoadingWidget extends StatelessWidget {
       type: MaterialType.transparency,
       child: Center(
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+          height: 200,
+          width: 200,
+          padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: AppColors.backgroundWhite,
             borderRadius: BorderRadius.circular(8),
           ),
-          constraints: const BoxConstraints(maxWidth: 250),
+          alignment: Alignment.center,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -36,6 +38,9 @@ class AppLoadingWidget extends StatelessWidget {
               Text(
                 message,
                 textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                softWrap: false,
                 style: TextTheme.of(context).bodyLarge?.copyWith(
                   color: AppColors.primary,
                   fontWeight: FontWeight.w500,

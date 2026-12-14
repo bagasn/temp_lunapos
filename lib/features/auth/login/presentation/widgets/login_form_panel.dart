@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:pos/core/navigation/app_route_paths.dart';
+import 'package:pos/core/network/api_endpoints.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/features/auth/login/presentation/bloc/login_bloc.dart';
 import 'package:pos/features/auth/login/presentation/bloc/login_state.dart';
 import 'package:pos/generated/colors.gen.dart';
 import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/shared/utilities/url_launcher_helper.dart';
 import 'package:pos/shared/widgets/widgets/text_field/text_form_field.dart';
 
 class LoginFormPanel extends StatelessWidget {
@@ -159,7 +163,11 @@ class LoginFormPanel extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
-                    onPressed: () {},
+                    onPressed: isLoading
+                        ? null
+                        : () => context.push(
+                            AppRoutePaths.forgotPassword.path,
+                          ),
                     child: Text(
                       l10n.btn_forgetPassword,
                       style: AppTextStyles.bodyMedium.copyWith(
@@ -191,7 +199,12 @@ class LoginFormPanel extends StatelessWidget {
                       ),
                     ),
                     GestureDetector(
-                      onTap: () {},
+                      onTap: isLoading
+                          ? null
+                          : () => UrlLauncherHelper.openExternalUrl(
+                              context,
+                              ApiEndpoints.registerUrl,
+                            ),
                       child: Text(
                         l10n.btn_createAnAccount,
                         style: AppTextStyles.bodyMedium.copyWith(

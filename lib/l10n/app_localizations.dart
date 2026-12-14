@@ -1123,6 +1123,60 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Mohon Tunggu...'**
   String get txt_pleaseWait;
+
+  /// Forgot password page heading
+  ///
+  /// In id, this message translates to:
+  /// **'Lupa password anda?'**
+  String get title_forgotPassword;
+
+  /// Forgot password instruction description
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk mereset password Anda, masukkan alamat email yang Anda gunakan untuk login ke Luna. Link akan dikirim melalui email yang Anda gunakan untuk mengatur ulang password Anda'**
+  String get desc_forgotPassword;
+
+  /// Send password reset link button
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim link'**
+  String get btn_sendLink;
+
+  /// Invalid email validation error message
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat email tidak valid'**
+  String get err_invalidEmail;
+
+  /// Success message after password reset link is sent
+  ///
+  /// In id, this message translates to:
+  /// **'Link reset password telah dikirim ke email Anda'**
+  String get msg_forgotPasswordSuccess;
+
+  /// Error message when opening an external URL fails
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal membuka tautan'**
+  String get err_openUrlFailed;
+
+  /// Create account page title
+  ///
+  /// In id, this message translates to:
+  /// **'Buat Akun'**
+  String get title_register;
+
+  /// Error message when the submitted email is not registered on the server
+  ///
+  /// In id, this message translates to:
+  /// **'Email tidak terdaftar'**
+  String get err_emailNotRegistered;
+
+  /// Fallback error message when forgot password request fails
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal mengirim link reset password'**
+  String get err_forgotPasswordFailed;
 }
 
 class _AppLocalizationsDelegate
