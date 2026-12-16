@@ -100,19 +100,18 @@ class _LoginViewState extends State<_LoginView> {
 
         if (state is LoginSuccess) {
           TextInput.finishAutofillContext(shouldSave: true);
+          _emailController.clear();
+          _passwordController.clear();
+
           context.go(AppRoutePaths.selectOutlet.path);
         }
       },
       child: Scaffold(
         body: ResponsiveLayout(
-          compact: (_) => LoginCompactView(
-            form: _buildForm(),
-            appVersion: _appVersion,
-          ),
-          expanded: (_) => LoginExpandedView(
-            form: _buildForm(),
-            appVersion: _appVersion,
-          ),
+          compact: (_) =>
+              LoginCompactView(form: _buildForm(), appVersion: _appVersion),
+          expanded: (_) =>
+              LoginExpandedView(form: _buildForm(), appVersion: _appVersion),
         ),
       ),
     );

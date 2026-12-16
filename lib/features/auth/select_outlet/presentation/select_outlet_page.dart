@@ -122,7 +122,6 @@ class _SelectOutletView extends StatelessWidget {
           Icons.search_rounded,
           color: AppColors.charcoal500,
         ),
-        debounceDuration: const Duration(milliseconds: 500),
         onSearch: (v) =>
             context.read<AuthOutletBloc>().add(AuthOutletSearchChanged(v)),
       ),
@@ -168,12 +167,12 @@ class _SelectOutletView extends StatelessWidget {
           }
 
           return GridView.builder(
-            padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
+            padding: const EdgeInsets.all(24),
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 300,
+              maxCrossAxisExtent: 450,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              mainAxisExtent: 176,
+              mainAxisExtent: 86,
             ),
             itemCount: state.outlets.length,
             itemBuilder: (ctx, i) {

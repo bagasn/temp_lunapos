@@ -39,7 +39,7 @@ class SearchInputWidget extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.onClear,
-    this.debounceDuration = const Duration(milliseconds: 500),
+    this.debounceDuration = const Duration(milliseconds: 350),
     this.hintText,
     this.hintStyle,
     this.style,
