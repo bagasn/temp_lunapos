@@ -5,7 +5,7 @@ import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
 import 'package:pos/features/auth/login_pos/presentation/select_user/bloc/select_pos_user_bloc.dart';
 import 'package:pos/generated/colors.gen.dart';
-import 'package:pos/shared/widgets/widgets/text_field/search_text_field.dart';
+import 'package:pos/shared/widgets/widgets/text_field/search_input_widget.dart';
 
 class LoginPosUserPage extends StatelessWidget {
   const LoginPosUserPage({super.key});
@@ -54,9 +54,9 @@ class _LoginPosUserView extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: SearchTextField(
+            child: SearchInputWidget(
               hintText: 'Cari User',
-              onSearch: (_, keyword) {
+              onSearch: (keyword) {
                 context.read<SelectPosUserBloc>().add(SearchPosUsers(keyword));
               },
             ),

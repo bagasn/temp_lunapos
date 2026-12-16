@@ -561,4 +561,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get err_forgotPasswordFailed => 'Gagal mengirim link reset password';
+
+  @override
+  String get txt_inputKeyword => 'Masukan kata kunci';
 }

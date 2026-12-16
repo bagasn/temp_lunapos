@@ -58,19 +58,19 @@ class AppLocalizationsEn extends AppLocalizations {
       '© 2022 - PT LUNA Aplikasi Indonesia. All rights reserved.';
 
   @override
-  String get title_chooseOutlet => 'PILIH OUTLET';
+  String get title_chooseOutlet => 'SELECT OUTLET';
 
   @override
-  String get hint_findOutlet => 'Cari Outlet';
+  String get hint_findOutlet => 'Search Outlet';
 
   @override
-  String get txt_logout => 'Keluar';
+  String get txt_logout => 'Logout';
 
   @override
   String get txt_logoutConfirmation => 'You are about to log out. Proceed?';
 
   @override
-  String get err_outletNotFound => 'Outlet tidak ditemukan';
+  String get err_outletNotFound => 'Outlet not found';
 
   @override
   String get btn_exit => 'Exit';
@@ -560,4 +560,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get err_forgotPasswordFailed => 'Failed to send password reset link';
+
+  @override
+  String get txt_inputKeyword => 'Enter keyword';
 }

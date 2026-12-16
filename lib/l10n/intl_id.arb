@@ -730,5 +730,9 @@
   "err_forgotPasswordFailed": "Gagal mengirim link reset password",
   "@err_forgotPasswordFailed": {
     "description": "Fallback error message when forgot password request fails"
+  },
+  "txt_inputKeyword": "Masukan kata kunci",
+  "@txt_inputKeyword": {
+    "description": "Default search input placeholder"
   }
 }

@@ -37,36 +37,30 @@ class OutletCard extends StatelessWidget {
               width: isSelected ? 2 : 1,
             ),
           ),
-          child: Row(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Outlet Avatar
               _buildAvatar(),
-              const SizedBox(width: 16),
-              // Outlet Info
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      outlet.outletName,
-                      style: AppTextStyles.titleLarge.copyWith(
-                        color: AppColors.textWhite,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      outlet.companyName,
-                      style: AppTextStyles.bodySmall.copyWith(
-                        color: Colors.white.withAlpha(179),
-                      ),
-                    ),
-                  ],
+              const SizedBox(height: 12),
+              Text(
+                outlet.outletName,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.titleMedium.copyWith(
+                  color: AppColors.textWhite,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: Colors.white.withAlpha(179),
+              const SizedBox(height: 4),
+              Text(
+                outlet.companyName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.bodySmall.copyWith(
+                  color: Colors.white.withAlpha(179),
+                ),
               ),
             ],
           ),
@@ -78,14 +72,12 @@ class OutletCard extends StatelessWidget {
   Widget _buildAvatar() {
     final pictureUrl = outlet.outletPictureUrl;
     if (pictureUrl != null && pictureUrl.isNotEmpty) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(30),
+      return ClipOval(
         child: Image.network(
           pictureUrl,
-          width: 52,
-          height: 52,
+          width: 56,
+          height: 56,
           fit: BoxFit.cover,
-          // placeholder: (ctx, url) => _defaultAvatar(),
           errorBuilder: (ctx, err, stack) => _defaultAvatar(),
         ),
       );
@@ -95,8 +87,8 @@ class OutletCard extends StatelessWidget {
 
   Widget _defaultAvatar() {
     return Container(
-      width: 52,
-      height: 52,
+      width: 56,
+      height: 56,
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(51),
         shape: BoxShape.circle,

@@ -1177,6 +1177,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Gagal mengirim link reset password'**
   String get err_forgotPasswordFailed;
+
+  /// Default search input placeholder
+  ///
+  /// In id, this message translates to:
+  /// **'Masukan kata kunci'**
+  String get txt_inputKeyword;
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'package:pos/shared/domain/entities/failure.dart';
 
 sealed class AuthOutletState extends Equatable {
   const AuthOutletState();
+
   @override
   List<Object?> get props => [];
 }
@@ -22,7 +23,7 @@ final class AuthOutletDataState extends AuthOutletState {
   const AuthOutletDataState({required this.outlets});
 
   @override
-  List<Object?> get props => outlets;
+  List<Object?> get props => [outlets];
 }
 
 final class AuthOutletTokenFetching extends AuthOutletState {
@@ -33,9 +34,24 @@ final class AuthOutletTokenSuccess extends AuthOutletState {
   const AuthOutletTokenSuccess();
 }
 
+final class AuthOutletTokenFailure extends AuthOutletState {
+  final Failure error;
+
+  const AuthOutletTokenFailure(this.error);
+
+  @override
+  List<Object?> get props => [error];
+}
+
+final class AuthOutletLoggedOut extends AuthOutletState {
+  const AuthOutletLoggedOut();
+}
+
 final class AuthOutletFailure extends AuthOutletState {
   final Failure error;
+
   const AuthOutletFailure(this.error);
+
   @override
   List<Object?> get props => [error];
 }

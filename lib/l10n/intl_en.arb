@@ -513,5 +513,25 @@
   "err_forgotPasswordFailed": "Failed to send password reset link",
   "@err_forgotPasswordFailed": {
     "description": "Fallback error message when forgot password request fails"
+  },
+  "txt_inputKeyword": "Enter keyword",
+  "@txt_inputKeyword": {
+    "description": "Default search input placeholder"
+  },
+  "title_chooseOutlet": "SELECT OUTLET",
+  "@title_chooseOutlet": {
+    "description": "Select outlet title"
+  },
+  "hint_findOutlet": "Search Outlet",
+  "@hint_findOutlet": {
+    "description": "Search outlet placeholder"
+  },
+  "txt_logout": "Logout",
+  "@txt_logout": {
+    "description": "Log out button"
+  },
+  "err_outletNotFound": "Outlet not found",
+  "@err_outletNotFound": {
+    "description": "No outlet found message"
   }
 }
