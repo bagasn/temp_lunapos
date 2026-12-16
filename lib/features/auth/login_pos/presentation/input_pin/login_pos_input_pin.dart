@@ -4,8 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
+import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/features/auth/login_pos/data/datasources/login_pos_local_datasource.dart';
 import 'package:pos/features/auth/login_pos/presentation/input_pin/bloc/login_pos_user_bloc.dart';
 import 'package:pos/generated/colors.gen.dart';
+import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/shared/domain/entities/failure.dart';
+import 'package:pos/shared/services/popup_service.dart';
 import 'package:pos/shared/widgets/widgets/pin_keyboard_widget.dart';
 
 class LoginPosInputPinPage extends StatelessWidget {
@@ -67,8 +72,33 @@ class _LoginPosInputPinViewState extends State<_LoginPosInputPinView> {
     setState(() => _pin = '');
   }
 
+  void _goBack() {
+    if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go(AppRoutePaths.loginPos.path);
+    }
+  }
+
+  String _resolveErrorMessage(Failure failure, AppLocalizations l10n) {
+    switch (failure.message) {
+      case LoginPosErrorCode.databaseUnavailable:
+        return l10n.err_databaseUnavailable;
+      case LoginPosErrorCode.userNotFound:
+        return l10n.err_userNotFound;
+      case LoginPosErrorCode.userHasNoPin:
+        return l10n.err_userHasNoPin;
+      case LoginPosErrorCode.invalidPin:
+        return l10n.err_invalidPin;
+      default:
+        return failure.errorMessage;
+    }
+  }
+
   @override
-  Widget build(BuildContext mContext) {
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return BlocListener<LoginPosUserBloc, LoginPosUserState>(
       listener: (context, state) {
         if (state is LoginPosUserLoading) {
@@ -81,65 +111,60 @@ class _LoginPosInputPinViewState extends State<_LoginPosInputPinView> {
           context.go(AppRoutePaths.home.path);
         } else if (state is LoginPosUserError) {
           _resetPin();
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: Colors.red.shade700,
-              behavior: SnackBarBehavior.floating,
-            ),
+          locator<PopupService>().show(
+            context,
+            message: _resolveErrorMessage(state.error, l10n),
+            type: PopupType.error,
           );
         }
       },
       child: Scaffold(
         backgroundColor: AppColors.primary,
-        body: Row(
-          children: [
-            // ─── Left Panel: Avatar + PIN dots ──────────────────────────
-            Expanded(
-              child: _LeftPanel(
-                fullName: widget.fullName,
-                enteredDigits: _pin.length,
-                pinLength: _pinLength,
+        body: SafeArea(
+          child: Row(
+            children: [
+              Expanded(
+                child: _LeftPanel(
+                  fullName: widget.fullName,
+                  enteredDigits: _pin.length,
+                  pinLength: _pinLength,
+                  onGoback: _goBack,
+                ),
               ),
-            ),
-
-            // ─── Vertical Divider ────────────────────────────────────────
-            VerticalDivider(
-              width: 1,
-              thickness: 1,
-              color: Colors.white.withValues(alpha: 0.15),
-            ),
-
-            // ─── Right Panel: PIN Keyboard ───────────────────────────────
-            Expanded(
-              child: PinKeyboardWidget(onKeyPressed: _onKeyPressed),
-            ),
-          ],
+              VerticalDivider(
+                width: 1,
+                thickness: 1,
+                color: Colors.white.withValues(alpha: 0.15),
+              ),
+              Expanded(child: PinKeyboardWidget(onKeyPressed: _onKeyPressed)),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-// ─── Left Panel ──────────────────────────────────────────────────────────────
-
 class _LeftPanel extends StatelessWidget {
   final String fullName;
   final int enteredDigits;
   final int pinLength;
+  final VoidCallback onGoback;
 
   const _LeftPanel({
     required this.fullName,
     required this.enteredDigits,
     required this.pinLength,
+    required this.onGoback,
   });
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        // Avatar circle
         Container(
           width: 160,
           height: 160,
@@ -157,23 +182,16 @@ class _LeftPanel extends StatelessWidget {
             color: Colors.white.withValues(alpha: 0.6),
           ),
         ),
-
         const SizedBox(height: 24),
-
-        // User name — dynamic
         Text(
-          fullName.isNotEmpty ? fullName : 'POS User',
-          style: const TextStyle(
-            fontFamily: 'Inter',
+          fullName.isNotEmpty ? fullName : l10n.lbl_posUser,
+          style: AppTextStyles.headlineMedium.copyWith(
             fontSize: 22,
             fontWeight: FontWeight.w600,
-            color: Colors.white,
+            color: AppColors.textWhite,
           ),
         ),
-
         const SizedBox(height: 32),
-
-        // PIN input boxes
         Row(
           mainAxisSize: MainAxisSize.min,
           children: List.generate(pinLength, (index) {
@@ -184,12 +202,28 @@ class _LeftPanel extends StatelessWidget {
             );
           }),
         ),
+        const SizedBox(height: 32),
+        SizedBox(
+          width: 150,
+          child: FilledButton(
+            onPressed: onGoback,
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.white,
+              foregroundColor: AppColors.primary,
+              alignment: Alignment.center,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              spacing: 8,
+              children: [Icon(Icons.person), Text('Ganti User')],
+            ),
+          ),
+        ),
       ],
     );
   }
 }
 
-/// A single PIN input box — empty or filled indicator.
 class _PinBox extends StatelessWidget {
   final bool isFilled;
 

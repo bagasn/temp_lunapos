@@ -16,7 +16,7 @@ class PinKeyboardWidget extends StatelessWidget {
     ['1', '2', '3'],
     ['4', '5', '6'],
     ['7', '8', '9'],
-    ['Hapus', '0', ''],
+    ['', '0', 'Hapus'],
   ];
 
   @override

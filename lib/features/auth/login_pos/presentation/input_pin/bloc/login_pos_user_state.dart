@@ -4,20 +4,26 @@ sealed class LoginPosUserState extends Equatable {
   const LoginPosUserState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
-final class LoginPosUserInitial extends LoginPosUserState {}
+final class LoginPosUserInitial extends LoginPosUserState {
+  const LoginPosUserInitial();
+}
 
-final class LoginPosUserLoading extends LoginPosUserState {}
+final class LoginPosUserLoading extends LoginPosUserState {
+  const LoginPosUserLoading();
+}
 
-final class LoginPosUserSuccess extends LoginPosUserState {}
+final class LoginPosUserSuccess extends LoginPosUserState {
+  const LoginPosUserSuccess();
+}
 
 final class LoginPosUserError extends LoginPosUserState {
-  final String message;
+  final Failure error;
 
-  const LoginPosUserError(this.message);
+  const LoginPosUserError(this.error);
 
   @override
-  List<Object> get props => [message];
+  List<Object?> get props => [error];
 }

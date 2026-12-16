@@ -1183,6 +1183,54 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Masukan kata kunci'**
   String get txt_inputKeyword;
+
+  /// Select POS user page title
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih User'**
+  String get title_selectPosUser;
+
+  /// Search POS user input placeholder
+  ///
+  /// In id, this message translates to:
+  /// **'Cari User'**
+  String get hint_findUser;
+
+  /// Change outlet button label
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti Outlet'**
+  String get btn_changeOutlet;
+
+  /// Confirmation dialog message before changing active outlet
+  ///
+  /// In id, this message translates to:
+  /// **'Anda akan keluar dari outlet ini dan kembali ke halaman pilih outlet. Lanjutkan?'**
+  String get msg_confirmChangeOutlet;
+
+  /// Fallback display name for POS user
+  ///
+  /// In id, this message translates to:
+  /// **'POS User'**
+  String get lbl_posUser;
+
+  /// Error message when local main database is unavailable
+  ///
+  /// In id, this message translates to:
+  /// **'Database tidak tersedia'**
+  String get err_databaseUnavailable;
+
+  /// Error message when selected POS user has no PIN configured
+  ///
+  /// In id, this message translates to:
+  /// **'User tidak memiliki PIN'**
+  String get err_userHasNoPin;
+
+  /// Error message when entered PIN does not match
+  ///
+  /// In id, this message translates to:
+  /// **'PIN salah. Coba lagi.'**
+  String get err_invalidPin;
 }
 
 class _AppLocalizationsDelegate

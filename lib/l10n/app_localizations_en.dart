@@ -563,4 +563,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get txt_inputKeyword => 'Enter keyword';
+
+  @override
+  String get title_selectPosUser => 'Select User';
+
+  @override
+  String get hint_findUser => 'Search User';
+
+  @override
+  String get btn_changeOutlet => 'Change Outlet';
+
+  @override
+  String get msg_confirmChangeOutlet =>
+      'You are about to leave this outlet and return to outlet selection. Continue?';
+
+  @override
+  String get lbl_posUser => 'POS User';
+
+  @override
+  String get err_databaseUnavailable => 'Database is unavailable';
+
+  @override
+  String get err_userHasNoPin => 'User does not have a PIN';
+
+  @override
+  String get err_invalidPin => 'Incorrect PIN. Please try again.';
 }

@@ -734,5 +734,37 @@
   "txt_inputKeyword": "Masukan kata kunci",
   "@txt_inputKeyword": {
     "description": "Default search input placeholder"
+  },
+  "title_selectPosUser": "Pilih User",
+  "@title_selectPosUser": {
+    "description": "Select POS user page title"
+  },
+  "hint_findUser": "Cari User",
+  "@hint_findUser": {
+    "description": "Search POS user input placeholder"
+  },
+  "btn_changeOutlet": "Ganti Outlet",
+  "@btn_changeOutlet": {
+    "description": "Change outlet button label"
+  },
+  "msg_confirmChangeOutlet": "Anda akan keluar dari outlet ini dan kembali ke halaman pilih outlet. Lanjutkan?",
+  "@msg_confirmChangeOutlet": {
+    "description": "Confirmation dialog message before changing active outlet"
+  },
+  "lbl_posUser": "POS User",
+  "@lbl_posUser": {
+    "description": "Fallback display name for POS user"
+  },
+  "err_databaseUnavailable": "Database tidak tersedia",
+  "@err_databaseUnavailable": {
+    "description": "Error message when local main database is unavailable"
+  },
+  "err_userHasNoPin": "User tidak memiliki PIN",
+  "@err_userHasNoPin": {
+    "description": "Error message when selected POS user has no PIN configured"
+  },
+  "err_invalidPin": "PIN salah. Coba lagi.",
+  "@err_invalidPin": {
+    "description": "Error message when entered PIN does not match"
   }
 }

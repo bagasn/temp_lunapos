@@ -564,4 +564,29 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get txt_inputKeyword => 'Masukan kata kunci';
+
+  @override
+  String get title_selectPosUser => 'Pilih User';
+
+  @override
+  String get hint_findUser => 'Cari User';
+
+  @override
+  String get btn_changeOutlet => 'Ganti Outlet';
+
+  @override
+  String get msg_confirmChangeOutlet =>
+      'Anda akan keluar dari outlet ini dan kembali ke halaman pilih outlet. Lanjutkan?';
+
+  @override
+  String get lbl_posUser => 'POS User';
+
+  @override
+  String get err_databaseUnavailable => 'Database tidak tersedia';
+
+  @override
+  String get err_userHasNoPin => 'User tidak memiliki PIN';
+
+  @override
+  String get err_invalidPin => 'PIN salah. Coba lagi.';
 }

@@ -4,34 +4,54 @@ sealed class SelectPosUserState extends Equatable {
   const SelectPosUserState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
-final class SelectPosUserInitial extends SelectPosUserState {}
+final class SelectPosUserInitial extends SelectPosUserState {
+  const SelectPosUserInitial();
+}
 
-final class SelectPosUserLoading extends SelectPosUserState {}
+final class SelectPosUserLoading extends SelectPosUserState {
+  const SelectPosUserLoading();
+}
 
 final class SelectPosUserLoaded extends SelectPosUserState {
-  /// Full unfiltered list from the database.
-  final List<Users> allUsers;
-
-  /// Filtered list based on the current search keyword.
-  final List<Users> filteredUsers;
+  final ActiveOutletInfoEntity outletInfo;
+  final List<PosUserEntity> allUsers;
+  final List<PosUserEntity> filteredUsers;
 
   const SelectPosUserLoaded({
+    required this.outletInfo,
     required this.allUsers,
     required this.filteredUsers,
   });
 
   @override
-  List<Object> get props => [allUsers, filteredUsers];
+  List<Object?> get props => [outletInfo, allUsers, filteredUsers];
 }
 
 final class SelectPosUserError extends SelectPosUserState {
-  final String message;
+  final Failure error;
 
-  const SelectPosUserError(this.message);
+  const SelectPosUserError(this.error);
 
   @override
-  List<Object> get props => [message];
+  List<Object?> get props => [error];
+}
+
+final class SelectPosUserChangingOutlet extends SelectPosUserState {
+  const SelectPosUserChangingOutlet();
+}
+
+final class SelectPosUserChangeOutletSuccess extends SelectPosUserState {
+  const SelectPosUserChangeOutletSuccess();
+}
+
+final class SelectPosUserActionFailure extends SelectPosUserState {
+  final Failure error;
+
+  const SelectPosUserActionFailure(this.error);
+
+  @override
+  List<Object?> get props => [error];
 }

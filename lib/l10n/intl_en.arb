@@ -533,5 +533,37 @@
   "err_outletNotFound": "Outlet not found",
   "@err_outletNotFound": {
     "description": "No outlet found message"
+  },
+  "title_selectPosUser": "Select User",
+  "@title_selectPosUser": {
+    "description": "Select POS user page title"
+  },
+  "hint_findUser": "Search User",
+  "@hint_findUser": {
+    "description": "Search POS user input placeholder"
+  },
+  "btn_changeOutlet": "Change Outlet",
+  "@btn_changeOutlet": {
+    "description": "Change outlet button label"
+  },
+  "msg_confirmChangeOutlet": "You are about to leave this outlet and return to outlet selection. Continue?",
+  "@msg_confirmChangeOutlet": {
+    "description": "Confirmation dialog message before changing active outlet"
+  },
+  "lbl_posUser": "POS User",
+  "@lbl_posUser": {
+    "description": "Fallback display name for POS user"
+  },
+  "err_databaseUnavailable": "Database is unavailable",
+  "@err_databaseUnavailable": {
+    "description": "Error message when local main database is unavailable"
+  },
+  "err_userHasNoPin": "User does not have a PIN",
+  "@err_userHasNoPin": {
+    "description": "Error message when selected POS user has no PIN configured"
+  },
+  "err_invalidPin": "Incorrect PIN. Please try again.",
+  "@err_invalidPin": {
+    "description": "Error message when entered PIN does not match"
   }
 }
