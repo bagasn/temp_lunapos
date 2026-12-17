@@ -565,5 +565,9 @@
   "err_invalidPin": "Incorrect PIN. Please try again.",
   "@err_invalidPin": {
     "description": "Error message when entered PIN does not match"
+  },
+  "btn_changeUser": "Change User",
+  "@btn_changeUser": {
+    "description": "Change POS user button label"
   }
 }

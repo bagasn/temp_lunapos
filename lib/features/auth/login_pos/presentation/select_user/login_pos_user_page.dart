@@ -5,7 +5,7 @@ import 'package:loader_overlay/loader_overlay.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
-import 'package:pos/features/auth/login_pos/data/datasources/login_pos_local_datasource.dart';
+import 'package:pos/features/auth/login_pos/domain/entities/login_pos_error_code.dart';
 import 'package:pos/features/auth/login_pos/presentation/select_user/bloc/select_pos_user_bloc.dart';
 import 'package:pos/features/auth/login_pos/presentation/widgets/pos_user_card.dart';
 import 'package:pos/generated/colors.gen.dart';

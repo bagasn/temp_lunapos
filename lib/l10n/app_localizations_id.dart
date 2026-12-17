@@ -589,4 +589,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get err_invalidPin => 'PIN salah. Coba lagi.';
+
+  @override
+  String get btn_changeUser => 'Ganti User';
 }

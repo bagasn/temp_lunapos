@@ -1231,6 +1231,12 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'PIN salah. Coba lagi.'**
   String get err_invalidPin;
+
+  /// Change POS user button label
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti User'**
+  String get btn_changeUser;
 }
 
 class _AppLocalizationsDelegate

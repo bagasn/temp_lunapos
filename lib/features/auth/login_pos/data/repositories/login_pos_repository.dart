@@ -7,6 +7,7 @@ import 'package:pos/core/database/app_database_manager.dart';
 import 'package:pos/core/local_storage/session_manager.dart';
 import 'package:pos/features/auth/login_pos/data/datasources/login_pos_local_datasource.dart';
 import 'package:pos/features/auth/login_pos/domain/entities/active_outlet_info_entity.dart';
+import 'package:pos/features/auth/login_pos/domain/entities/login_pos_error_code.dart';
 import 'package:pos/features/auth/login_pos/domain/entities/pos_user_entity.dart';
 import 'package:pos/shared/domain/entities/failure.dart';
 

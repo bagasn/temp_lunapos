@@ -588,4 +588,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get err_invalidPin => 'Incorrect PIN. Please try again.';
+
+  @override
+  String get btn_changeUser => 'Change User';
 }

@@ -4,7 +4,7 @@ import 'package:pos/core/local_storage/session_manager.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
 import 'package:pos/features/auth/forgot_password/presentation/forgot_password_page.dart';
 import 'package:pos/features/auth/login/presentation/login_page.dart';
-import 'package:pos/features/auth/login_pos/presentation/input_pin/login_pos_input_pin.dart';
+import 'package:pos/features/auth/login_pos/presentation/input_pin/login_pos_input_pin_page.dart';
 import 'package:pos/features/auth/login_pos/presentation/select_user/login_pos_user_page.dart';
 import 'package:pos/features/auth/register/presentation/register_page.dart';
 import 'package:pos/features/auth/select_outlet/presentation/select_outlet_page.dart';

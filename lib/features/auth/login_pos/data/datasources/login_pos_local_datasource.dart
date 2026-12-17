@@ -1,16 +1,8 @@
 import 'package:injectable/injectable.dart';
 import 'package:pos/core/database/app_database_manager.dart';
+import 'package:pos/features/auth/login_pos/domain/entities/login_pos_error_code.dart';
 import 'package:pos/features/auth/login_pos/domain/entities/pos_user_entity.dart';
 import 'package:pos/shared/domain/entities/failure.dart';
-
-final class LoginPosErrorCode {
-  const LoginPosErrorCode._();
-
-  static const databaseUnavailable = 'database_unavailable';
-  static const userNotFound = 'user_not_found';
-  static const userHasNoPin = 'user_has_no_pin';
-  static const invalidPin = 'invalid_pin';
-}
 
 @lazySingleton
 class LoginPosLocalDataSource {
