@@ -4,7 +4,6 @@
     "txt_welcomeToLuna",
     "txt_login",
     "txt_email",
-    "hint_email",
     "txt_password",
     "hint_inputPassword",
     "lbl_authenticationKey",
@@ -15,10 +14,6 @@
     "btn_client",
     "txt_lunaBrandMoto",
     "txt_lunaHashtag",
-    "copyright",
-    "title_chooseOutlet",
-    "hint_findOutlet",
-    "txt_logout",
-    "err_outletNotFound"
+    "copyright"
   ]
 }

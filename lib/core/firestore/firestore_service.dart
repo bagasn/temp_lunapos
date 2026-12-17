@@ -1,7 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:injectable/injectable.dart';
 
-@singleton
 class FirestoreService {
   final FirebaseFirestore _firestore;
 
@@ -70,10 +68,4 @@ class FirestoreService {
         .snapshots()
         .map((snap) => snap.exists ? {'id': snap.id, ...snap.data()!} : null);
   }
-}
-
-@module
-abstract class FirebaseModule {
-  @singleton
-  FirebaseFirestore get firestore => FirebaseFirestore.instance;
 }

@@ -75,7 +75,7 @@ class SettingGeneralBloc extends Bloc<SettingGeneralEvent, SettingGeneralState> 
     final currentState = state;
     if (currentState is SettingGeneralLoaded) {
       // Update the LanguageService
-      final code = event.newLocaleCode == 'en' ? LanguageCode.en : LanguageCode.id;
+      final code = LanguageCode.fromCode(event.newLocaleCode);
       await _languageService.setLocale(code);
 
       // Update state

@@ -137,14 +137,15 @@ class _AppTextFieldState extends State<AppTextField> {
     }
     double borderWidth = _isActive ? 1.8 : 1;
 
+    final Widget? prefixValue = widget.prefix ?? widget.prefixIcon;
+    final Widget? suffixValue = widget.suffix ?? widget.suffixIcon;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 12,
-          ).copyWith(top: 2, bottom: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
@@ -155,57 +156,68 @@ class _AppTextFieldState extends State<AppTextField> {
           ),
           constraints: widget.constraints,
           alignment: Alignment.center,
-          child: TextField(
-            focusNode: _focusNode,
-            controller: _controller,
-            keyboardType: widget.keyboardType,
-            textInputAction: widget.textInputAction,
-            textCapitalization: widget.textCapitalization,
-            style: widget.style,
-            textAlign: widget.textAlign,
-            textAlignVertical: widget.textAlignVertical,
-            readOnly: widget.readOnly,
-            autofocus: widget.autofocus,
-            obscuringCharacter: widget.obscuringCharacter,
-            obscureText: widget.obscureText,
-            autocorrect: widget.autocorrect,
-            enableSuggestions: widget.enableSuggestions,
-            maxLength: widget.maxLength,
-            buildCounter:
-                (
-                  context, {
-                  required currentLength,
-                  required isFocused,
-                  required maxLength,
-                }) {
-                  return null;
-                },
-            maxLines: widget.maxLines,
-            minLines: widget.minLines,
-            expands: widget.expands,
-            onChanged: widget.onChanged,
-            onEditingComplete: widget.onEditingComplete,
-            onSubmitted: widget.onSubmitted,
-            inputFormatters: widget.inputFormatters,
-            enabled: widget.enabled,
-            ignorePointers: widget.ignorePointers,
-            cursorColor: widget.cursorColor,
-            cursorWidth: widget.cursorWidth,
-            keyboardAppearance: widget.keyboardAppearance,
-            onTap: widget.onTap,
-            canRequestFocus: widget.canRequestFocus,
-            decoration: InputDecoration(
-              label: widget.label?.copyWith(enabled: widget.enabled),
-              border: InputBorder.none,
-              hintText: widget.hintText,
-              hintStyle: TextTheme.of(
-                mContext,
-              ).bodyLarge?.copyWith(color: AppColors.charcoal500),
-              prefix: widget.prefix,
-              prefixIcon: widget.prefixIcon,
-              suffix: widget.suffix,
-              suffixIcon: widget.suffixIcon,
-            ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              if (prefixValue != null) ...[
+                _buildIcon(prefixValue),
+                const SizedBox(width: 8),
+              ],
+              Expanded(
+                child: TextField(
+                  focusNode: _focusNode,
+                  controller: _controller,
+                  keyboardType: widget.keyboardType,
+                  textInputAction: widget.textInputAction,
+                  textCapitalization: widget.textCapitalization,
+                  style: widget.style,
+                  textAlign: widget.textAlign,
+                  textAlignVertical: widget.textAlignVertical,
+                  readOnly: widget.readOnly,
+                  autofocus: widget.autofocus,
+                  obscuringCharacter: widget.obscuringCharacter,
+                  obscureText: widget.obscureText,
+                  autocorrect: widget.autocorrect,
+                  enableSuggestions: widget.enableSuggestions,
+                  maxLength: widget.maxLength,
+                  buildCounter:
+                      (
+                        context, {
+                        required currentLength,
+                        required isFocused,
+                        required maxLength,
+                      }) {
+                        return null;
+                      },
+                  maxLines: widget.maxLines,
+                  minLines: widget.minLines,
+                  expands: widget.expands,
+                  onChanged: widget.onChanged,
+                  onEditingComplete: widget.onEditingComplete,
+                  onSubmitted: widget.onSubmitted,
+                  inputFormatters: widget.inputFormatters,
+                  enabled: widget.enabled,
+                  ignorePointers: widget.ignorePointers,
+                  cursorColor: widget.cursorColor,
+                  cursorWidth: widget.cursorWidth,
+                  keyboardAppearance: widget.keyboardAppearance,
+                  onTap: widget.onTap,
+                  canRequestFocus: widget.canRequestFocus,
+                  decoration: InputDecoration(
+                    label: widget.label?.copyWith(enabled: widget.enabled),
+                    border: InputBorder.none,
+                    hintText: widget.hintText,
+                    hintStyle: TextTheme.of(
+                      mContext,
+                    ).bodyLarge?.copyWith(color: AppColors.charcoal500),
+                  ),
+                ),
+              ),
+              if (suffixValue != null) ...[
+                const SizedBox(width: 8),
+                _buildIcon(suffixValue),
+              ],
+            ],
           ),
         ),
         Padding(
@@ -274,6 +286,13 @@ class _AppTextFieldState extends State<AppTextField> {
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.start,
       style: TextStyle(color: color, fontSize: 12),
+    );
+  }
+
+  Widget _buildIcon(Widget icon) {
+    return IconTheme(
+      data: const IconThemeData(size: 24, color: AppColors.charcoal800),
+      child: icon,
     );
   }
 }

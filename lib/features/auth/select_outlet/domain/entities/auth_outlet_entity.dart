@@ -1,4 +1,6 @@
-class AuthOutletEntity {
+import 'package:equatable/equatable.dart';
+
+class AuthOutletEntity extends Equatable {
   final int outletId;
   final String outletName;
   final int companyId;
@@ -16,4 +18,15 @@ class AuthOutletEntity {
     this.outletPictureUrl,
     this.subscriptionDueDate,
   });
+
+  @override
+  List<Object?> get props => [
+    outletId,
+    outletName,
+    companyId,
+    companyName,
+    posAuthKey,
+    outletPictureUrl,
+    subscriptionDueDate,
+  ];
 }

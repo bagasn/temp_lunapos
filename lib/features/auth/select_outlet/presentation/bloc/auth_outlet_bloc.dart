@@ -1,140 +1,87 @@
-import 'package:drift/drift.dart';
-import 'package:drift/extensions/native.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:pos/core/database/setting_database.dart';
-import 'package:pos/core/local_storage/session_manager.dart';
+import 'package:pos/features/auth/select_outlet/data/repositories/auth_outlet_repository.dart';
 import 'package:pos/features/auth/select_outlet/domain/entities/auth_outlet_entity.dart';
-import 'package:pos/features/auth/select_outlet/domain/usecases/auth_outlet_usecase.dart';
 import 'package:pos/features/auth/select_outlet/presentation/bloc/auth_outlet_event.dart';
 import 'package:pos/features/auth/select_outlet/presentation/bloc/auth_outlet_state.dart';
-import 'package:pos/core/database/app_database_manager.dart';
 import 'package:pos/features/sync/domain/models/sync_entity.dart';
 import 'package:pos/features/sync/domain/repositories/sync_repository.dart';
 import 'package:pos/shared/domain/entities/failure.dart';
-import 'package:pos/shared/utilities/date_formatter.dart';
 import 'package:pos/shared/utilities/log_util.dart';
 
 @injectable
 class AuthOutletBloc extends Bloc<AuthOutletEvent, AuthOutletState> {
-  final SessionManager _sessionManager;
-  final AppDatabaseManager _databaseManager;
-  final GetAuthOutletUsecase _getOutletUseCase;
-  final OutletLoginUseCase _outletLoginUseCase;
+  final AuthOutletRepository _repository;
   final SyncRepository _syncRepo;
 
+  List<AuthOutletEntity> _allOutlets = const [];
   String _searchKeyword = '';
+  bool _hasFetchedFromRemote = false;
 
-  AuthOutletBloc(
-    this._sessionManager,
-    this._databaseManager,
-    this._getOutletUseCase,
-    this._outletLoginUseCase,
-    this._syncRepo,
-  ) : super(const AuthOutletInitial()) {
+  AuthOutletBloc(this._repository, this._syncRepo)
+    : super(const AuthOutletInitial()) {
     on<AuthOutletFetchStarted>(_onFetch);
     on<AuthOutletsLoaded>(_onOutletsLoaded);
     on<AuthOutletSearchChanged>(_onSearchChanged);
     on<AuthOutletSelected>(_onOutletSelected);
+    on<AuthOutletLogoutRequested>(_onLogoutRequested);
 
-    add(AuthOutletsLoaded());
+    add(const AuthOutletsLoaded());
   }
 
-  void _onFetch(AuthOutletFetchStarted event, Emitter emit) async {
-    emit(AuthOutletFetching());
+  Future<void> _onFetch(
+    AuthOutletFetchStarted event,
+    Emitter<AuthOutletState> emit,
+  ) async {
+    emit(const AuthOutletFetching());
+    _hasFetchedFromRemote = true;
 
-    final userToken = await _sessionManager.auth.userAccessToken();
-    if (userToken == null) {
-      return emit(AuthOutletFailure(AuthFailure('Cannot find authorization')));
-    }
-
-    final result = await _getOutletUseCase(GetAuthOutletParams(userToken));
-
-    await result.fold(
-      (failure) {
-        emit(AuthOutletFailure(failure));
-      },
-      (data) async {
-        final settingDb = _databaseManager.settingDb;
-        final createDate = DateTime.now();
-        final newInserts = <TableOutletCompanion>[];
-
-        for (int i = 0; i < data.length; i++) {
-          final outlet = data[i];
-          newInserts.add(
-            TableOutletCompanion.insert(
-              outletId: Value(outlet.outletId),
-              tenantId: outlet.companyId,
-              companyName: outlet.companyName,
-              outletName: outlet.outletName,
-              posAuthKey: outlet.posAuthKey,
-              outletPictureUrl: Value(outlet.outletPictureUrl),
-              subscriptionDueDate: Value(outlet.subscriptionDueDate),
-              createdAt: Value(createDate),
-            ),
-          );
-        }
-        await settingDb.tableOutlet.insertAll(
-          newInserts,
-          mode: InsertMode.insertOrReplace,
-        );
-
-        add(AuthOutletsLoaded());
-      },
+    final result = await _repository.fetchAndCacheOutlets();
+    result.fold(
+      (failure) => emit(AuthOutletFailure(failure)),
+      (_) => add(const AuthOutletsLoaded(allowRemoteFetch: false)),
     );
   }
 
-  void _onOutletsLoaded(AuthOutletsLoaded event, Emitter emit) async {
-    emit(AuthOutletFetching());
+  Future<void> _onOutletsLoaded(
+    AuthOutletsLoaded event,
+    Emitter<AuthOutletState> emit,
+  ) async {
+    emit(const AuthOutletFetching());
 
-    try {
-      final dateNow = DateFormatter.dateToString(DateTime.now().toUtc());
-
-      final stQuery = _databaseManager.settingDb.tableOutlet.select()
-        ..where((rowItem) {
-          final keyword = _searchKeyword.toLowerCase();
-
-          return Expression.and([
-            rowItem.subscriptionDueDate.isBiggerThanValue(dateNow),
-            Expression.or([
-              rowItem.outletName.containsCase(keyword),
-              rowItem.companyName.containsCase(keyword),
-            ]),
-          ]);
-        });
-
-      final result = await stQuery.get();
-
-      if (result.isEmpty) {
-        return add(AuthOutletFetchStarted());
+    if (event.allowRemoteFetch && !_hasFetchedFromRemote) {
+      final hasLocalResult = await _repository.hasLocalOutlets();
+      final isDbEmpty = hasLocalResult.fold((_) => false, (exists) => !exists);
+      if (isDbEmpty) {
+        add(const AuthOutletFetchStarted());
+        return;
       }
-
-      final outlets = result
-          .map(
-            (element) => AuthOutletEntity(
-              outletId: element.outletId,
-              outletName: element.outletName,
-              companyId: element.tenantId,
-              companyName: element.companyName,
-              posAuthKey: element.posAuthKey,
-              outletPictureUrl: element.outletPictureUrl,
-              subscriptionDueDate: element.subscriptionDueDate,
-            ),
-          )
-          .toList();
-
-      emit(AuthOutletDataState(outlets: outlets));
-    } catch (e) {
-      emit(AuthOutletFailure(DatabaseFailure(e.toString())));
     }
+
+    final result = await _repository.getLocalOutlets();
+    result.fold((failure) => emit(AuthOutletFailure(failure)), (outlets) {
+      _allOutlets = outlets;
+      emit(AuthOutletDataState(outlets: _filterOutlets(_searchKeyword)));
+    });
   }
 
   void _onSearchChanged(
     AuthOutletSearchChanged event,
     Emitter<AuthOutletState> emit,
   ) {
-    _searchKeyword = event.keyword.toLowerCase().trim();
-    add(AuthOutletsLoaded());
+    _searchKeyword = event.keyword.trim().toLowerCase();
+    emit(AuthOutletDataState(outlets: _filterOutlets(_searchKeyword)));
+  }
+
+  List<AuthOutletEntity> _filterOutlets(String keyword) {
+    if (keyword.isEmpty) {
+      return List<AuthOutletEntity>.unmodifiable(_allOutlets);
+    }
+
+    return _allOutlets.where((outlet) {
+      return outlet.outletName.toLowerCase().contains(keyword) ||
+          outlet.companyName.toLowerCase().contains(keyword);
+    }).toList();
   }
 
   Future<void> _onOutletSelected(
@@ -142,29 +89,13 @@ class AuthOutletBloc extends Bloc<AuthOutletEvent, AuthOutletState> {
     Emitter<AuthOutletState> emit,
   ) async {
     emit(const AuthOutletTokenFetching());
-    final result = await _outletLoginUseCase(OutletLoginParams(event.outlet));
-    await result.fold(
-      (error) {
-        emit(AuthOutletFailure(error));
-      },
-      (data) async {
-        await _sessionManager.auth.saveOutletToken(
-          accessToken: data.accessToken,
-          refreshToken: data.refreshToken,
-          haveLunaone: data.haveLunaone,
-          lunaoneToken: data.tokenLunaone,
-          lunaoneRefreshToken: data.refreshTokenLunaone,
-        );
 
+    final selectResult = await _repository.selectOutlet(event.outlet);
+    await selectResult.fold(
+      (failure) async => emit(AuthOutletTokenFailure(failure)),
+      (_) async {
         try {
-          await _databaseManager.openMainDatabase(
-            tenantId: event.outlet.companyId,
-            outletId: event.outlet.outletId,
-          );
-
-          await _startFetchInitialData(outlet: event.outlet);
-
-          final result = await _syncRepo.getInitialData(
+          final syncResult = await _syncRepo.getInitialData(
             SyncEntity(
               outletId: event.outlet.outletId,
               companyId: event.outlet.companyId,
@@ -174,19 +105,30 @@ class AuthOutletBloc extends Bloc<AuthOutletEvent, AuthOutletState> {
             ),
           );
 
-          LogUtil.d('database insert value ${result.toString()}');
-
-          emit(AuthOutletTokenSuccess());
+          LogUtil.d('database insert value ${syncResult.toString()}');
+          emit(const AuthOutletTokenSuccess());
         } on DatabaseFailure catch (error) {
-          emit(AuthOutletFailure(error));
-        } catch (error) {
-          emit(AuthOutletFailure(NetworkFailure.error(error)));
+          emit(AuthOutletTokenFailure(error));
+        } catch (error, stackTrace) {
+          emit(
+            AuthOutletTokenFailure(
+              NetworkFailure.error(error, stackTrace: stackTrace),
+            ),
+          );
         }
       },
     );
   }
 
-  Future<void> _startFetchInitialData({
-    required AuthOutletEntity outlet,
-  }) async {}
+  Future<void> _onLogoutRequested(
+    AuthOutletLogoutRequested event,
+    Emitter<AuthOutletState> emit,
+  ) async {
+    emit(const AuthOutletTokenFetching());
+    final result = await _repository.logout();
+    result.fold(
+      (failure) => emit(AuthOutletTokenFailure(failure)),
+      (_) => emit(const AuthOutletLoggedOut()),
+    );
+  }
 }

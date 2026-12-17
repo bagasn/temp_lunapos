@@ -512,4 +512,84 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get lbl_logDescription => 'Deskripsi';
+
+  @override
+  String get lbl_username => 'Username';
+
+  @override
+  String get hint_inputUsername => 'Masukkan email atau username anda';
+
+  @override
+  String get err_fieldRequired => 'Field ini wajib diisi';
+
+  @override
+  String get err_passwordRequired => 'Kata sandi wajib diisi';
+
+  @override
+  String txt_appVersion(String version) {
+    return 'Versi $version';
+  }
+
+  @override
+  String get txt_pleaseWait => 'Mohon Tunggu...';
+
+  @override
+  String get title_forgotPassword => 'Lupa password anda?';
+
+  @override
+  String get desc_forgotPassword =>
+      'Untuk mereset password Anda, masukkan alamat email yang Anda gunakan untuk login ke Luna. Link akan dikirim melalui email yang Anda gunakan untuk mengatur ulang password Anda';
+
+  @override
+  String get btn_sendLink => 'Kirim link';
+
+  @override
+  String get err_invalidEmail => 'Alamat email tidak valid';
+
+  @override
+  String get msg_forgotPasswordSuccess =>
+      'Link reset password telah dikirim ke email Anda';
+
+  @override
+  String get err_openUrlFailed => 'Gagal membuka tautan';
+
+  @override
+  String get title_register => 'Buat Akun';
+
+  @override
+  String get err_emailNotRegistered => 'Email tidak terdaftar';
+
+  @override
+  String get err_forgotPasswordFailed => 'Gagal mengirim link reset password';
+
+  @override
+  String get txt_inputKeyword => 'Masukan kata kunci';
+
+  @override
+  String get title_selectPosUser => 'Pilih User';
+
+  @override
+  String get hint_findUser => 'Cari User';
+
+  @override
+  String get btn_changeOutlet => 'Ganti Outlet';
+
+  @override
+  String get msg_confirmChangeOutlet =>
+      'Anda akan keluar dari outlet ini dan kembali ke halaman pilih outlet. Lanjutkan?';
+
+  @override
+  String get lbl_posUser => 'POS User';
+
+  @override
+  String get err_databaseUnavailable => 'Database tidak tersedia';
+
+  @override
+  String get err_userHasNoPin => 'User tidak memiliki PIN';
+
+  @override
+  String get err_invalidPin => 'PIN salah. Coba lagi.';
+
+  @override
+  String get btn_changeUser => 'Ganti User';
 }

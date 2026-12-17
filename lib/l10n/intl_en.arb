@@ -452,5 +452,122 @@
   "lbl_logDate": "Date",
   "@lbl_logDate": {"description": "Transaction log table header: Date"},
   "lbl_logDescription": "Description",
-  "@lbl_logDescription": {"description": "Transaction log table header: Description"}
+  "@lbl_logDescription": {"description": "Transaction log table header: Description"},
+  "lbl_username": "Username",
+  "@lbl_username": {"description": "Username field label on login form"},
+  "hint_inputUsername": "Enter your email or username",
+  "@hint_inputUsername": {"description": "Username or email input placeholder on login form"},
+  "err_fieldRequired": "This field is required",
+  "@err_fieldRequired": {"description": "Validation error when a required field is empty"},
+  "err_passwordRequired": "Password is required",
+  "@err_passwordRequired": {"description": "Validation error when password field is empty"},
+  "txt_appVersion": "Version {version}",
+  "@txt_appVersion": {
+    "description": "Application version display text",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "txt_pleaseWait": "Please Wait...",
+  "@txt_pleaseWait": {
+    "description": "Default loading message for fullscreen loader overlay"
+  },
+  "hint_email": "e.g. joe@mail.com",
+  "@hint_email": {
+    "description": "Email placeholder"
+  },
+  "title_forgotPassword": "Forgot your password?",
+  "@title_forgotPassword": {
+    "description": "Forgot password page heading"
+  },
+  "desc_forgotPassword": "To reset your password, enter the email address you use to log in to Luna. A link will be sent to your email to reset your password",
+  "@desc_forgotPassword": {
+    "description": "Forgot password instruction description"
+  },
+  "btn_sendLink": "Send link",
+  "@btn_sendLink": {
+    "description": "Send password reset link button"
+  },
+  "err_invalidEmail": "Invalid email address",
+  "@err_invalidEmail": {
+    "description": "Invalid email validation error message"
+  },
+  "msg_forgotPasswordSuccess": "Password reset link has been sent to your email",
+  "@msg_forgotPasswordSuccess": {
+    "description": "Success message after password reset link is sent"
+  },
+  "err_openUrlFailed": "Failed to open link",
+  "@err_openUrlFailed": {
+    "description": "Error message when opening an external URL fails"
+  },
+  "title_register": "Create Account",
+  "@title_register": {
+    "description": "Create account page title"
+  },
+  "err_emailNotRegistered": "Email is not registered",
+  "@err_emailNotRegistered": {
+    "description": "Error message when the submitted email is not registered on the server"
+  },
+  "err_forgotPasswordFailed": "Failed to send password reset link",
+  "@err_forgotPasswordFailed": {
+    "description": "Fallback error message when forgot password request fails"
+  },
+  "txt_inputKeyword": "Enter keyword",
+  "@txt_inputKeyword": {
+    "description": "Default search input placeholder"
+  },
+  "title_chooseOutlet": "SELECT OUTLET",
+  "@title_chooseOutlet": {
+    "description": "Select outlet title"
+  },
+  "hint_findOutlet": "Search Outlet",
+  "@hint_findOutlet": {
+    "description": "Search outlet placeholder"
+  },
+  "txt_logout": "Logout",
+  "@txt_logout": {
+    "description": "Log out button"
+  },
+  "err_outletNotFound": "Outlet not found",
+  "@err_outletNotFound": {
+    "description": "No outlet found message"
+  },
+  "title_selectPosUser": "Select User",
+  "@title_selectPosUser": {
+    "description": "Select POS user page title"
+  },
+  "hint_findUser": "Search User",
+  "@hint_findUser": {
+    "description": "Search POS user input placeholder"
+  },
+  "btn_changeOutlet": "Change Outlet",
+  "@btn_changeOutlet": {
+    "description": "Change outlet button label"
+  },
+  "msg_confirmChangeOutlet": "You are about to leave this outlet and return to outlet selection. Continue?",
+  "@msg_confirmChangeOutlet": {
+    "description": "Confirmation dialog message before changing active outlet"
+  },
+  "lbl_posUser": "POS User",
+  "@lbl_posUser": {
+    "description": "Fallback display name for POS user"
+  },
+  "err_databaseUnavailable": "Database is unavailable",
+  "@err_databaseUnavailable": {
+    "description": "Error message when local main database is unavailable"
+  },
+  "err_userHasNoPin": "User does not have a PIN",
+  "@err_userHasNoPin": {
+    "description": "Error message when selected POS user has no PIN configured"
+  },
+  "err_invalidPin": "Incorrect PIN. Please try again.",
+  "@err_invalidPin": {
+    "description": "Error message when entered PIN does not match"
+  },
+  "btn_changeUser": "Change User",
+  "@btn_changeUser": {
+    "description": "Change POS user button label"
+  }
 }

@@ -21,7 +21,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get txt_email => 'Email';
 
   @override
-  String get hint_email => 'Cth: joe@mail.com';
+  String get hint_email => 'e.g. joe@mail.com';
 
   @override
   String get txt_password => 'Kata Sandi';
@@ -58,19 +58,19 @@ class AppLocalizationsEn extends AppLocalizations {
       '© 2022 - PT LUNA Aplikasi Indonesia. All rights reserved.';
 
   @override
-  String get title_chooseOutlet => 'PILIH OUTLET';
+  String get title_chooseOutlet => 'SELECT OUTLET';
 
   @override
-  String get hint_findOutlet => 'Cari Outlet';
+  String get hint_findOutlet => 'Search Outlet';
 
   @override
-  String get txt_logout => 'Keluar';
+  String get txt_logout => 'Logout';
 
   @override
   String get txt_logoutConfirmation => 'You are about to log out. Proceed?';
 
   @override
-  String get err_outletNotFound => 'Outlet tidak ditemukan';
+  String get err_outletNotFound => 'Outlet not found';
 
   @override
   String get btn_exit => 'Exit';
@@ -511,4 +511,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lbl_logDescription => 'Description';
+
+  @override
+  String get lbl_username => 'Username';
+
+  @override
+  String get hint_inputUsername => 'Enter your email or username';
+
+  @override
+  String get err_fieldRequired => 'This field is required';
+
+  @override
+  String get err_passwordRequired => 'Password is required';
+
+  @override
+  String txt_appVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get txt_pleaseWait => 'Please Wait...';
+
+  @override
+  String get title_forgotPassword => 'Forgot your password?';
+
+  @override
+  String get desc_forgotPassword =>
+      'To reset your password, enter the email address you use to log in to Luna. A link will be sent to your email to reset your password';
+
+  @override
+  String get btn_sendLink => 'Send link';
+
+  @override
+  String get err_invalidEmail => 'Invalid email address';
+
+  @override
+  String get msg_forgotPasswordSuccess =>
+      'Password reset link has been sent to your email';
+
+  @override
+  String get err_openUrlFailed => 'Failed to open link';
+
+  @override
+  String get title_register => 'Create Account';
+
+  @override
+  String get err_emailNotRegistered => 'Email is not registered';
+
+  @override
+  String get err_forgotPasswordFailed => 'Failed to send password reset link';
+
+  @override
+  String get txt_inputKeyword => 'Enter keyword';
+
+  @override
+  String get title_selectPosUser => 'Select User';
+
+  @override
+  String get hint_findUser => 'Search User';
+
+  @override
+  String get btn_changeOutlet => 'Change Outlet';
+
+  @override
+  String get msg_confirmChangeOutlet =>
+      'You are about to leave this outlet and return to outlet selection. Continue?';
+
+  @override
+  String get lbl_posUser => 'POS User';
+
+  @override
+  String get err_databaseUnavailable => 'Database is unavailable';
+
+  @override
+  String get err_userHasNoPin => 'User does not have a PIN';
+
+  @override
+  String get err_invalidPin => 'Incorrect PIN. Please try again.';
+
+  @override
+  String get btn_changeUser => 'Change User';
 }

@@ -72,6 +72,8 @@ class AppDatabaseManager {
 
   Future<void> closeMainDatabase() async {
     await _mainDb?.close();
+    LogUtil.i('Local database closed (db_name: $_currentDbName)');
     _mainDb = null;
+    _currentDbName = null;
   }
 }

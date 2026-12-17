@@ -7,12 +7,16 @@ sealed class LoginPosUserEvent extends Equatable {
   List<Object> get props => [];
 }
 
-final class VerifyPinEvent extends LoginPosUserEvent {
+final class PinKeyPressedEvent extends LoginPosUserEvent {
   final String userId;
-  final String pin;
+  final int keyValue;
 
-  const VerifyPinEvent({required this.userId, required this.pin});
+  const PinKeyPressedEvent({required this.userId, required this.keyValue});
 
   @override
-  List<Object> get props => [userId, pin];
+  List<Object> get props => [userId, keyValue];
+}
+
+final class ResetPinEvent extends LoginPosUserEvent {
+  const ResetPinEvent();
 }

@@ -665,5 +665,110 @@
   "lbl_logDescription": "Deskripsi",
   "@lbl_logDescription": {
     "description": "Transaction log table header: Description"
+  },
+  "lbl_username": "Username",
+  "@lbl_username": {
+    "description": "Username field label on login form"
+  },
+  "hint_inputUsername": "Masukkan email atau username anda",
+  "@hint_inputUsername": {
+    "description": "Username or email input placeholder on login form"
+  },
+  "err_fieldRequired": "Field ini wajib diisi",
+  "@err_fieldRequired": {
+    "description": "Validation error when a required field is empty"
+  },
+  "err_passwordRequired": "Kata sandi wajib diisi",
+  "@err_passwordRequired": {
+    "description": "Validation error when password field is empty"
+  },
+  "txt_appVersion": "Versi {version}",
+  "@txt_appVersion": {
+    "description": "Application version display text",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "txt_pleaseWait": "Mohon Tunggu...",
+  "@txt_pleaseWait": {
+    "description": "Default loading message for fullscreen loader overlay"
+  },
+  "title_forgotPassword": "Lupa password anda?",
+  "@title_forgotPassword": {
+    "description": "Forgot password page heading"
+  },
+  "desc_forgotPassword": "Untuk mereset password Anda, masukkan alamat email yang Anda gunakan untuk login ke Luna. Link akan dikirim melalui email yang Anda gunakan untuk mengatur ulang password Anda",
+  "@desc_forgotPassword": {
+    "description": "Forgot password instruction description"
+  },
+  "btn_sendLink": "Kirim link",
+  "@btn_sendLink": {
+    "description": "Send password reset link button"
+  },
+  "err_invalidEmail": "Alamat email tidak valid",
+  "@err_invalidEmail": {
+    "description": "Invalid email validation error message"
+  },
+  "msg_forgotPasswordSuccess": "Link reset password telah dikirim ke email Anda",
+  "@msg_forgotPasswordSuccess": {
+    "description": "Success message after password reset link is sent"
+  },
+  "err_openUrlFailed": "Gagal membuka tautan",
+  "@err_openUrlFailed": {
+    "description": "Error message when opening an external URL fails"
+  },
+  "title_register": "Buat Akun",
+  "@title_register": {
+    "description": "Create account page title"
+  },
+  "err_emailNotRegistered": "Email tidak terdaftar",
+  "@err_emailNotRegistered": {
+    "description": "Error message when the submitted email is not registered on the server"
+  },
+  "err_forgotPasswordFailed": "Gagal mengirim link reset password",
+  "@err_forgotPasswordFailed": {
+    "description": "Fallback error message when forgot password request fails"
+  },
+  "txt_inputKeyword": "Masukan kata kunci",
+  "@txt_inputKeyword": {
+    "description": "Default search input placeholder"
+  },
+  "title_selectPosUser": "Pilih User",
+  "@title_selectPosUser": {
+    "description": "Select POS user page title"
+  },
+  "hint_findUser": "Cari User",
+  "@hint_findUser": {
+    "description": "Search POS user input placeholder"
+  },
+  "btn_changeOutlet": "Ganti Outlet",
+  "@btn_changeOutlet": {
+    "description": "Change outlet button label"
+  },
+  "msg_confirmChangeOutlet": "Anda akan keluar dari outlet ini dan kembali ke halaman pilih outlet. Lanjutkan?",
+  "@msg_confirmChangeOutlet": {
+    "description": "Confirmation dialog message before changing active outlet"
+  },
+  "lbl_posUser": "POS User",
+  "@lbl_posUser": {
+    "description": "Fallback display name for POS user"
+  },
+  "err_databaseUnavailable": "Database tidak tersedia",
+  "@err_databaseUnavailable": {
+    "description": "Error message when local main database is unavailable"
+  },
+  "err_userHasNoPin": "User tidak memiliki PIN",
+  "@err_userHasNoPin": {
+    "description": "Error message when selected POS user has no PIN configured"
+  },
+  "err_invalidPin": "PIN salah. Coba lagi.",
+  "@err_invalidPin": {
+    "description": "Error message when entered PIN does not match"
+  },
+  "btn_changeUser": "Ganti User",
+  "@btn_changeUser": {
+    "description": "Change POS user button label"
   }
 }

@@ -2,11 +2,65 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Dev",
+      "name": "Dev (Android / iOS / macOS)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_dev.dart",
+      "args": [
+        "--flavor",
+        "dev"
+      ]
+    },
+    {
+      "name": "Prod (Android / iOS / macOS)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_prod.dart",
+      "args": [
+        "--flavor",
+        "prod"
+      ]
+    },
+    {
+      "name": "Dev (Windows)",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "windows",
+      "program": "lib/main_dev.dart",
+      "args": [
+        "--dart-define=APP_FLAVOR=dev"
+      ]
+    },
+    {
+      "name": "Prod (Windows)",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "windows",
+      "program": "lib/main_prod.dart",
+      "args": [
+        "--dart-define=APP_FLAVOR=prod"
+      ]
+    },
+    {
+      "name": "Dev (Web)",
       "request": "launch",
       "type": "dart",
       "deviceId": "chrome",
       "program": "lib/main_dev.dart",
+      "args": [
+        "--web-port=8080",
+        "--web-browser-flag",
+        "--disable-web-security",
+        "--web-header=Cross-Origin-Opener-Policy=same-origin",
+        "--web-header=Cross-Origin-Embedder-Policy=require-corp"
+      ]
+    },
+    {
+      "name": "Prod (Web)",
+      "request": "launch",
+      "type": "dart",
+      "deviceId": "chrome",
+      "program": "lib/main_prod.dart",
       "args": [
         "--web-port=8080",
         "--web-browser-flag",

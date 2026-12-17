@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:loader_overlay/loader_overlay.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/features/settings/presentation/section_views/account/bloc/setting_account_bloc.dart';
@@ -23,7 +22,6 @@ import 'package:pos/features/settings/presentation/section_views/system/system_s
 import 'package:pos/features/settings/presentation/section_views/template/template_section.dart';
 import 'package:pos/features/settings/presentation/widgets/setting_sidebar_item.dart';
 import 'package:pos/l10n/app_localizations.dart';
-import 'package:pos/shared/widgets/widgets/app_loading_widget.dart';
 
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});
@@ -101,12 +99,10 @@ class __SettingViewState extends State<_SettingView> {
       ),
     ];
 
-    return LoaderOverlay(
-      overlayWidgetBuilder: (progress) => AppLoadingWidget(),
-      child: Scaffold(
-        backgroundColor: AppColors.backgroundLight,
-        appBar: AppBar(title: Text('Setting')),
-        body: Row(
+    return Scaffold(
+      backgroundColor: AppColors.backgroundLight,
+      appBar: AppBar(title: Text('Setting')),
+      body: Row(
           children: [
             // ─── Left Sidebar ───────────────────────────────────────
             Container(
@@ -181,7 +177,6 @@ class __SettingViewState extends State<_SettingView> {
             ),
           ],
         ),
-      ),
     );
   }
 }

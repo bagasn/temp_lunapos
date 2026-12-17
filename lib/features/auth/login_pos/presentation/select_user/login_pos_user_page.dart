@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
+import 'package:pos/core/theme/app_text_styles.dart';
+import 'package:pos/features/auth/login_pos/domain/entities/login_pos_error_code.dart';
 import 'package:pos/features/auth/login_pos/presentation/select_user/bloc/select_pos_user_bloc.dart';
+import 'package:pos/features/auth/login_pos/presentation/widgets/pos_user_card.dart';
 import 'package:pos/generated/colors.gen.dart';
-import 'package:pos/shared/widgets/widgets/text_field/search_text_field.dart';
+import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/shared/domain/entities/failure.dart';
+import 'package:pos/shared/services/popup_service.dart';
+import 'package:pos/shared/widgets/dialog/confirmation_dialog.dart';
+import 'package:pos/shared/widgets/widgets/text_field/search_input_widget.dart';
 
 class LoginPosUserPage extends StatelessWidget {
   const LoginPosUserPage({super.key});
@@ -22,149 +30,189 @@ class LoginPosUserPage extends StatelessWidget {
 class _LoginPosUserView extends StatelessWidget {
   const _LoginPosUserView();
 
+  String _resolveErrorMessage(Failure failure, AppLocalizations l10n) {
+    if (failure.message == LoginPosErrorCode.databaseUnavailable) {
+      return l10n.err_databaseUnavailable;
+    }
+    return failure.errorMessage;
+  }
+
+  Future<void> _onChangeOutletPressed(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final confirm = await showConfirmationDialog(
+      context: context,
+      message: l10n.msg_confirmChangeOutlet,
+    );
+    if (confirm != true || !context.mounted) return;
+
+    context.read<SelectPosUserBloc>().add(const ChangeOutletRequested());
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.primary,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Stack(
-            children: [
-              Container(
-                padding: EdgeInsets.symmetric(vertical: 16),
-                alignment: Alignment.center,
-                child: _buildHeader(context),
-              ),
-              Positioned(
-                right: 0,
-                top: 0,
-                child: TextButton.icon(
-                  onPressed: () {
-                    // TODO: implement change outlet
-                  },
-                  icon: const Icon(Icons.store_outlined, color: Colors.white),
-                  label: const Text(
-                    'Change Outlet',
-                    style: TextStyle(color: Colors.white),
+    final l10n = AppLocalizations.of(context)!;
+
+    return BlocListener<SelectPosUserBloc, SelectPosUserState>(
+      listener: (context, state) {
+        if (state is SelectPosUserChangingOutlet) {
+          context.loaderOverlay.show();
+        } else if (context.loaderOverlay.visible) {
+          context.loaderOverlay.hide();
+        }
+
+        if (state is SelectPosUserChangeOutletSuccess) {
+          context.go(AppRoutePaths.selectOutlet.path);
+        } else if (state is SelectPosUserActionFailure) {
+          locator<PopupService>().show(
+            context,
+            message: _resolveErrorMessage(state.error, l10n),
+            type: PopupType.error,
+          );
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.primary,
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 800),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _buildHeader(context),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: SearchInputWidget(
+                      hintText: l10n.hint_findUser,
+                      backgroundColor: Colors.white,
+                      borderRadius: BorderRadius.circular(12),
+                      prefixIcon: const Icon(
+                        Icons.search_rounded,
+                        color: AppColors.charcoal500,
+                      ),
+                      onSearch: (keyword) {
+                        context.read<SelectPosUserBloc>().add(
+                          SearchPosUsers(keyword),
+                        );
+                      },
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 12),
+                  Expanded(
+                    child: _UserGrid(
+                      resolveErrorMessage: (failure) =>
+                          _resolveErrorMessage(failure, l10n),
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: SearchTextField(
-              hintText: 'Cari User',
-              onSearch: (_, keyword) {
-                context.read<SelectPosUserBloc>().add(SearchPosUsers(keyword));
-              },
             ),
           ),
-          const SizedBox(height: 8),
-          const Expanded(child: _UserGrid()),
-        ],
+        ),
       ),
     );
   }
 
-  // ─── Header ────────────────────────────────────────────────────────────────
-
   Widget _buildHeader(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        // Logo / brand text
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const Text(
-              'LUNA',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 26,
-                fontWeight: FontWeight.w900,
-                color: Colors.white,
-                letterSpacing: 2,
-              ),
-            ),
-            const SizedBox(width: 6),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.white, width: 1.5),
-                borderRadius: BorderRadius.circular(4),
-              ),
-              child: const Text(
-                'POS',
-                style: TextStyle(
-                  fontFamily: 'Inter',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                  letterSpacing: 1,
+    final l10n = AppLocalizations.of(context)!;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: BlocBuilder<SelectPosUserBloc, SelectPosUserState>(
+                  buildWhen: (_, current) => current is SelectPosUserLoaded,
+                  builder: (context, state) {
+                    final outletName = state is SelectPosUserLoaded
+                        ? state.outletInfo.outletName
+                        : '';
+                    final companyName = state is SelectPosUserLoaded
+                        ? state.outletInfo.companyName
+                        : '';
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (outletName.isNotEmpty)
+                          Text(
+                            outletName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.titleLarge.copyWith(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.textWhite,
+                            ),
+                          ),
+                        if (companyName.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            companyName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTextStyles.bodyMedium.copyWith(
+                              color: Colors.white.withValues(alpha: 0.78),
+                            ),
+                          ),
+                        ],
+                      ],
+                    );
+                  },
                 ),
               ),
+              const SizedBox(width: 12),
+              OutlinedButton.icon(
+                onPressed: () => _onChangeOutletPressed(context),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.textWhite,
+                  side: BorderSide(color: Colors.white.withValues(alpha: 0.65)),
+                  minimumSize: const Size(0, 42),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 10,
+                  ),
+                ),
+                icon: const Icon(Icons.store_outlined, size: 18),
+                label: Text(l10n.btn_changeOutlet),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Text(
+            l10n.title_selectPosUser,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.titleLarge.copyWith(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textWhite,
             ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        // Outlet name (placeholder)
-        Text(
-          'MEKDI JAKARTA',
-          style: TextStyle(
-            fontFamily: 'Inter',
-            fontSize: 13,
-            fontWeight: FontWeight.w500,
-            color: Colors.white.withValues(alpha: 0.75),
-            letterSpacing: 1.5,
           ),
-        ),
-        const SizedBox(height: 12),
-        // Page title
-        const Text(
-          'Pilih User',
-          style: TextStyle(
-            fontFamily: 'Inter',
-            fontSize: 20,
-            fontWeight: FontWeight.w700,
-            color: Colors.white,
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-// Change Outlet button — pinned to the right
-// Positioned(
-//   right: 0,
-//   top: 0,
-//   child: TextButton.icon(
-//     onPressed: () {
-//       // TODO: implement change outlet
-//     },
-//     icon: const Icon(Icons.store_outlined, color: Colors.white),
-//     label: const Text(
-//       'Change Outlet',
-//       style: TextStyle(
-//         fontFamily: 'Inter',
-//         color: Colors.white,
-//         fontWeight: FontWeight.w500,
-//       ),
-//     ),
-//   ),
-// ),
-
-// ─── User Grid ─────────────────────────────────────────────────────────────
-
 class _UserGrid extends StatelessWidget {
-  const _UserGrid();
+  final String Function(Failure failure) resolveErrorMessage;
+
+  const _UserGrid({required this.resolveErrorMessage});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return BlocBuilder<SelectPosUserBloc, SelectPosUserState>(
+      buildWhen: (_, current) =>
+          current is SelectPosUserInitial ||
+          current is SelectPosUserLoading ||
+          current is SelectPosUserLoaded ||
+          current is SelectPosUserError,
       builder: (context, state) {
         if (state is SelectPosUserLoading || state is SelectPosUserInitial) {
           return const Center(
@@ -174,12 +222,14 @@ class _UserGrid extends StatelessWidget {
 
         if (state is SelectPosUserError) {
           return Center(
-            child: Text(
-              state.message,
-              style: TextStyle(
-                fontFamily: 'Inter',
-                color: Colors.white.withValues(alpha: 0.6),
-                fontSize: 16,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                resolveErrorMessage(state.error),
+                textAlign: TextAlign.center,
+                style: AppTextStyles.bodyLarge.copyWith(
+                  color: Colors.white.withValues(alpha: 0.75),
+                ),
               ),
             ),
           );
@@ -190,111 +240,59 @@ class _UserGrid extends StatelessWidget {
 
           if (users.isEmpty) {
             return Center(
-              child: Text(
-                'User tidak ditemukan',
-                style: TextStyle(
-                  fontFamily: 'Inter',
-                  color: Colors.white.withValues(alpha: 0.6),
-                  fontSize: 16,
-                ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.person_off_outlined,
+                    color: Colors.white.withValues(alpha: 0.6),
+                    size: 56,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    l10n.err_userNotFound,
+                    style: AppTextStyles.titleMedium.copyWith(
+                      color: Colors.white.withValues(alpha: 0.75),
+                    ),
+                  ),
+                ],
               ),
             );
           }
 
-          return SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-            child: Wrap(
-              spacing: 16,
-              runSpacing: 16,
-              alignment: WrapAlignment.center,
-              children: users
-                  .map(
-                    (user) => _UserCard(
-                      userId: user.id,
-                      name: user.fullName ?? user.firstName ?? 'User',
-                    ),
-                  )
-                  .toList(),
+          return GridView.builder(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 200,
+              mainAxisSpacing: 16,
+              crossAxisSpacing: 16,
+              mainAxisExtent: 158,
             ),
+            itemCount: users.length,
+            itemBuilder: (context, index) {
+              final user = users[index];
+              final displayName = user.displayName.isNotEmpty
+                  ? user.displayName
+                  : l10n.lbl_posUser;
+
+              return PosUserCard(
+                user: user,
+                onTap: () {
+                  context.go(
+                    AppRoutePaths.loginPosInputPin.path,
+                    extra: <String, String>{
+                      'userId': user.id,
+                      'fullName': displayName,
+                    },
+                  );
+                },
+              );
+            },
           );
         }
 
         return const SizedBox.shrink();
       },
-    );
-  }
-}
-
-// ─── User Card ───────────────────────────────────────────────────────────────
-
-class _UserCard extends StatelessWidget {
-  final String userId;
-  final String name;
-
-  const _UserCard({required this.userId, required this.name});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 180,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(12),
-          splashColor: Colors.white.withValues(alpha: 0.1),
-          highlightColor: Colors.white.withValues(alpha: 0.06),
-          onTap: () {
-            context.go(
-              AppRoutePaths.loginPosInputPin.path,
-              extra: <String, String>{'userId': userId, 'fullName': name},
-            );
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: Colors.white.withValues(alpha: 0.2),
-                width: 1.5,
-              ),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Avatar circle
-                Container(
-                  width: 72,
-                  height: 72,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.white.withValues(alpha: 0.2),
-                  ),
-                  child: Icon(
-                    Icons.person,
-                    size: 40,
-                    color: Colors.white.withValues(alpha: 0.6),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                // Name
-                Text(
-                  name,
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.white,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

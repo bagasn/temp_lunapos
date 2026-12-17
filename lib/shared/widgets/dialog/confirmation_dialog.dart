@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/generated/colors.gen.dart';
-import 'package:pos/features/auth/login/presentation/widgets/luna_button.dart';
 import 'package:pos/l10n/app_localizations.dart';
 
 Future<bool?> showConfirmationDialog({
@@ -25,11 +24,9 @@ Future<bool?> showConfirmationDialog({
             ),
           ),
         ),
-        LunaButton(
-          label: tr.btn_yes,
-          width: 100,
-          height: 40,
+        ElevatedButton(
           onPressed: () => Navigator.of(ctx).pop(true),
+          child: Text(tr.btn_yes),
         ),
       ],
     ),

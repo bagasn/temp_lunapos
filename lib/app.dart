@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/local_storage/session_manager.dart';
 import 'package:pos/core/navigation/app_router.dart';
 import 'package:pos/core/theme/app_theme.dart';
 import 'package:pos/l10n/app_localizations.dart';
 import 'package:pos/shared/services/language_service.dart';
+import 'package:pos/shared/widgets/widgets/app_loading_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:toastification/toastification.dart';
 
@@ -15,9 +16,9 @@ class Application extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => locator<LanguageService>(),
-      child: LunaposApp(),
+    return ChangeNotifierProvider.value(
+      value: locator<LanguageService>(),
+      child: const LunaposApp(),
     );
   }
 }
@@ -41,35 +42,42 @@ class _LunaposAppState extends State<LunaposApp> {
   @override
   Widget build(BuildContext mContext) {
     return ToastificationWrapper(
-      config: ToastificationConfig(
+      config: const ToastificationConfig(
         alignment: Alignment.topCenter,
         maxToastLimit: 1,
         animationDuration: Duration(milliseconds: 200),
       ),
       child: MaterialApp.router(
-        title: 'Luna POS',
+        title: Env.isDev ? 'Luna POS Dev' : 'Luna POS',
         theme: AppTheme.lightTheme,
         debugShowCheckedModeBanner: false,
         routerConfig: _router,
+        builder: (context, child) {
+          return GlobalLoaderOverlay(
+            overlayColor: Colors.black.withValues(alpha: 0.45),
+            overlayWidgetBuilder: (progress) =>
+                AppLoadingWidget(progress: progress),
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
         locale: mContext.watch<LanguageService>().currentLocale,
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: const [
-          Locale('id'), // Indonesian
-          Locale('en'), // English
-        ],
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: LanguageService.supportedLocales,
         localeResolutionCallback: (locale, supportedLocales) {
-          if (locale == null) return const Locale('id');
+          if (locale == null) return LanguageService.localeEN;
           for (final supportedLocale in supportedLocales) {
-            if (supportedLocale.languageCode == locale.languageCode) {
+            if (supportedLocale.languageCode == locale.languageCode &&
+                supportedLocale.countryCode == locale.countryCode) {
               return supportedLocale;
             }
           }
-          return const Locale('id');
+          for (final supportedLocale in supportedLocales) {
+            if (supportedLocale.languageCode == locale.languageCode &&
+                supportedLocale.countryCode == null) {
+              return supportedLocale;
+            }
+          }
+          return LanguageService.localeEN;
         },
       ),
     );

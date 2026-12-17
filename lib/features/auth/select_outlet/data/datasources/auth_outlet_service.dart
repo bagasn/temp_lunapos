@@ -14,7 +14,7 @@ abstract class AuthOutletService {
     return _AuthOutletService(dio, baseUrl: ApiEndpoints.baseUrlPos);
   }
 
-  @GET('/outlet')
+  @GET(ApiEndpoints.outlet)
   Future<List<AuthOutletResponse>> getOutlets({
     @Header('Authorization') required String tokenAuth,
   });

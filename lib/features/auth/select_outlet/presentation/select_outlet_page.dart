@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:pos/core/di/injection_container.dart';
-import 'package:pos/core/local_storage/session_manager.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/features/auth/select_outlet/presentation/bloc/auth_outlet_bloc.dart';
@@ -12,7 +11,10 @@ import 'package:pos/features/auth/select_outlet/presentation/bloc/auth_outlet_st
 import 'package:pos/features/auth/select_outlet/presentation/widgets/outlet_card.dart';
 import 'package:pos/generated/assets.gen.dart';
 import 'package:pos/generated/colors.gen.dart';
+import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/shared/services/popup_service.dart';
 import 'package:pos/shared/widgets/dialog/confirmation_dialog.dart';
+import 'package:pos/shared/widgets/widgets/text_field/search_input_widget.dart';
 
 class SelectOutletPage extends StatelessWidget {
   const SelectOutletPage({super.key});
@@ -20,15 +22,8 @@ class SelectOutletPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => locator<AuthOutletBloc>(),
-      child: BlocListener<AuthOutletBloc, AuthOutletState>(
-        listener: (context, state) {
-          if (state is AuthOutletTokenSuccess) {
-            context.go(AppRoutePaths.loginPos.path);
-          }
-        },
-        child: const _SelectOutletView(),
-      ),
+      create: (_) => locator<AuthOutletBloc>(),
+      child: const _SelectOutletView(),
     );
   }
 }
@@ -42,18 +37,30 @@ class _SelectOutletView extends StatelessWidget {
       listener: (context, state) {
         if (state is AuthOutletTokenFetching) {
           context.loaderOverlay.show();
-        } else {
+        } else if (context.loaderOverlay.visible) {
           context.loaderOverlay.hide();
+        }
+
+        if (state is AuthOutletTokenSuccess) {
+          context.go(AppRoutePaths.loginPos.path);
+        } else if (state is AuthOutletLoggedOut) {
+          context.go(AppRoutePaths.login.path);
+        } else if (state is AuthOutletTokenFailure) {
+          locator<PopupService>().show(
+            context,
+            message: state.error.errorMessage,
+            type: PopupType.error,
+          );
         }
       },
       child: Scaffold(
-        body: Container(
-          decoration: const BoxDecoration(color: AppColors.primary),
+        backgroundColor: AppColors.primary,
+        body: SafeArea(
           child: Column(
             children: [
               _buildHeader(context),
               _buildSearchBar(context),
-              Expanded(child: _buildOutletList()),
+              Expanded(child: _buildOutletGrid(context)),
             ],
           ),
         ),
@@ -62,42 +69,40 @@ class _SelectOutletView extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
       child: Row(
         children: [
-          // Logo
           Assets.icons.icLunaposLogo.svg(height: 40),
-          const Expanded(
+          Expanded(
             child: Center(
               child: Text(
-                'PILIH OUTLET',
-                style: TextStyle(
-                  fontFamily: 'Inter',
+                l10n.title_chooseOutlet,
+                style: AppTextStyles.titleLarge.copyWith(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
-                  letterSpacing: 2,
+                  color: AppColors.textWhite,
+                  letterSpacing: 1.5,
                 ),
               ),
             ),
           ),
-          // Logout button
           IconButton(
             onPressed: () async {
               final confirm = await showConfirmationDialog(
                 context: context,
-                message: 'Anda akan keluar. Lanjutkan?',
+                message: l10n.txt_logoutConfirmation,
               );
-              if (confirm != true) return;
+              if (confirm != true || !context.mounted) return;
 
-              await locator<SessionManager>().clearSession();
-              if (context.mounted) {
-                context.go(AppRoutePaths.login.path);
-              }
+              context.read<AuthOutletBloc>().add(
+                const AuthOutletLogoutRequested(),
+              );
             },
-            icon: const Icon(Icons.logout_rounded, color: Colors.white),
-            tooltip: 'Log Out',
+            icon: const Icon(Icons.logout_rounded, color: AppColors.textWhite),
+            tooltip: l10n.txt_logout,
           ),
         ],
       ),
@@ -105,39 +110,33 @@ class _SelectOutletView extends StatelessWidget {
   }
 
   Widget _buildSearchBar(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white.withAlpha(38),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.white.withAlpha(77)),
+      child: SearchInputWidget(
+        hintText: l10n.hint_findOutlet,
+        backgroundColor: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        prefixIcon: const Icon(
+          Icons.search_rounded,
+          color: AppColors.charcoal500,
         ),
-        child: TextField(
-          style: AppTextStyles.bodyMedium.copyWith(color: AppColors.textWhite),
-          decoration: InputDecoration(
-            hintText: 'Cari Outlet',
-            hintStyle: AppTextStyles.bodyMedium.copyWith(
-              color: Colors.white.withAlpha(153),
-            ),
-            prefixIcon: Icon(
-              Icons.search_rounded,
-              color: Colors.white.withAlpha(179),
-            ),
-            border: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(vertical: 14),
-          ),
-          onChanged: (v) =>
-              context.read<AuthOutletBloc>().add(AuthOutletSearchChanged(v)),
-        ),
+        onSearch: (v) =>
+            context.read<AuthOutletBloc>().add(AuthOutletSearchChanged(v)),
       ),
     );
   }
 
-  Widget _buildOutletList() {
+  Widget _buildOutletGrid(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return BlocBuilder<AuthOutletBloc, AuthOutletState>(
+      buildWhen: (_, current) =>
+          current is AuthOutletInitial ||
+          current is AuthOutletFetching ||
+          current is AuthOutletDataState ||
+          current is AuthOutletFailure,
       builder: (context, state) {
         if (state is AuthOutletInitial || state is AuthOutletFetching) {
           return const Center(
@@ -157,7 +156,7 @@ class _SelectOutletView extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Outlet tidak ditemukan',
+                    l10n.err_outletNotFound,
                     style: AppTextStyles.titleMedium.copyWith(
                       color: Colors.white.withAlpha(179),
                     ),
@@ -166,47 +165,38 @@ class _SelectOutletView extends StatelessWidget {
               ),
             );
           }
-          return ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+
+          return GridView.builder(
+            padding: const EdgeInsets.all(24),
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 450,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              mainAxisExtent: 86,
+            ),
             itemCount: state.outlets.length,
             itemBuilder: (ctx, i) {
               final outlet = state.outlets[i];
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: OutletCard(
-                  outlet: outlet,
-                  onTap: () => context.read<AuthOutletBloc>().add(
-                    AuthOutletSelected(outlet),
-                  ),
+              return OutletCard(
+                outlet: outlet,
+                onTap: () => context.read<AuthOutletBloc>().add(
+                  AuthOutletSelected(outlet),
                 ),
               );
             },
           );
         }
-        if (state is AuthOutletTokenFetching) {
-          return const Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircularProgressIndicator(color: Colors.white),
-                SizedBox(height: 16),
-                Text(
-                  'Memilih outlet...',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontFamily: 'Inter',
-                    fontSize: 16,
-                  ),
-                ),
-              ],
-            ),
-          );
-        }
         if (state is AuthOutletFailure) {
           return Center(
-            child: Text(
-              state.error.errorMessage,
-              style: AppTextStyles.bodyMedium.copyWith(color: Colors.white),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                state.error.errorMessage,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: AppColors.textWhite,
+                ),
+              ),
             ),
           );
         }

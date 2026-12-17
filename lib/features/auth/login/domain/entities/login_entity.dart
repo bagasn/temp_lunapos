@@ -1,4 +1,6 @@
-class LoginEntity {
+import 'package:equatable/equatable.dart';
+
+class LoginEntity extends Equatable {
   final String accessToken;
   final String refreshToken;
   final String? outletId;
@@ -16,4 +18,15 @@ class LoginEntity {
     this.companyName,
     this.hasCompany = false,
   });
+
+  @override
+  List<Object?> get props => [
+    accessToken,
+    refreshToken,
+    outletId,
+    outletName,
+    companyId,
+    companyName,
+    hasCompany,
+  ];
 }

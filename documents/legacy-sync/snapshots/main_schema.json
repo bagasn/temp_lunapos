@@ -1,0 +1,7863 @@
+{
+  "database": "main",
+  "sourceFile": "dev_db_4731_5722.sqlite",
+  "capturedAt": "2026-12-07T10:34:49Z",
+  "tableCount": 72,
+  "tables": {
+    "addresses": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "customerId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "label",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "street",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "villageId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "village",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "districtId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "district",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cityId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "city",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "provinceId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "province",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "countryId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "countryName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "postalCode",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "recipientName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "recipientPhone",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "areaToUserRels": {
+      "columns": [
+        {
+          "name": "posAreaId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "userId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "areas": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "ordinatMaximumGrid",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "absisMaximumGrid",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "availableForAllPosUsers",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "categories": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "categoryId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isCustom",
+          "type": "TINYINT(1)",
+          "notnull": true,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "startDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "startTime",
+          "type": "TIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "endDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "endTime",
+          "type": "TIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "monday",
+          "type": "TINYINT(1)",
+          "notnull": true,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "tuesday",
+          "type": "TINYINT(1)",
+          "notnull": true,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "wednesday",
+          "type": "TINYINT(1)",
+          "notnull": true,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "thursday",
+          "type": "TINYINT(1)",
+          "notnull": true,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "friday",
+          "type": "TINYINT(1)",
+          "notnull": true,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "saturday",
+          "type": "TINYINT(1)",
+          "notnull": true,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "sunday",
+          "type": "TINYINT(1)",
+          "notnull": true,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "comboSetItems": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "comboSetMenuId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "variantName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "extraCharge",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "hasMaxQty",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "maxQty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "combo_set_items_combo_set_menu_id",
+          "unique": false,
+          "columns": [
+            "comboSetMenuId"
+          ]
+        }
+      ]
+    },
+    "comboSetMenus": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "selectionQty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "required",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "commissionToOrderLineRels": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderLineId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "employeeId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "employeeName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "commission_to_order_line_rels_order_id",
+          "unique": false,
+          "columns": [
+            "orderId"
+          ]
+        }
+      ]
+    },
+    "couponOrders": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "couponId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "couponCode",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "couponName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "giftType",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountType",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountPercent",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "products",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "savedByUserId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "customers": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "company",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "dateOfBirth",
+          "type": "DATE",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "displayName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "firstName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "gender",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isSync",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "syncDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdByUserId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastUpdatedByUserId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "addressPostalCode",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "addressCountryName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "addressCountryId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "addressStateProvince",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "addressCity",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "addressStreet1",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastUpdateDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "username",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "note",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "bankAccountNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "bankAccountName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "bankName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "bankId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "bankAccountId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "pricingCategoryId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "customers_display_name",
+          "unique": false,
+          "columns": [
+            "displayName"
+          ]
+        },
+        {
+          "name": "customers_email",
+          "unique": false,
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "customers_is_sync",
+          "unique": false,
+          "columns": [
+            "isSync"
+          ]
+        },
+        {
+          "name": "customers_phone",
+          "unique": false,
+          "columns": [
+            "phone"
+          ]
+        }
+      ]
+    },
+    "deliveries": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "orderId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "awbNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "logisticName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceType",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isUseInsurance",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "insurancePrice",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "shipmentPrice",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isPickup",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "isCod",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "codPrice",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "shippingNote",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "rateCode",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "packageQty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "packagePrice",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "packageDescription",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "packageDimensions",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "packageWeight",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "deliveryAddresses": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "deliveryId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "label",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "phoneNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "pinPoint",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "longitude",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "latitude",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "provinceId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "provinceName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cityId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cityName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "districtId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "districtName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "villageId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "villageName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "postalCode",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "notes",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isMainAddress",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "discounts": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountMode",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountValue",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "maximumDiscountAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "minimumPurchaseAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "employeeToProductCommissionRels": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "employeeId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "employee_to_product_commission_rels_product_id",
+          "unique": false,
+          "columns": [
+            "productId"
+          ]
+        }
+      ]
+    },
+    "employees": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "kitchenDisplays": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "deviceId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deviceIdKds",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "ipConfig",
+          "type": "VARCHAR(255)",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "auth",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "linkedOrders": {
+      "columns": [
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "qrDuration",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "categoryIds",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderDate",
+          "type": "DATE",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "status",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "linked_orders_status",
+          "unique": false,
+          "columns": [
+            "status"
+          ]
+        }
+      ]
+    },
+    "modifierItems": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "modifierId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "useCustomPrice",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "modifier_items_modifier_id",
+          "unique": false,
+          "columns": [
+            "modifierId"
+          ]
+        }
+      ]
+    },
+    "modifiers": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "required",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "allowMultiple",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "maximumAllowed",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "modifierId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "maximumItemAllowed",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "haveMaximumItemAllowed",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "orderLineModifiers": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "orderLineId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 3
+        },
+        {
+          "name": "modifierId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "modifierItemId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "modifierItemName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "modifierItemProductId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "modifierItemProductVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "orderLines": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "unitPrice",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "modifierPrice",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountPercent",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "totalBeforeDiscount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "totalDiscountAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "total",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceCharged",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "taxed",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "taxId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "notes",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdByUserId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastUpdateByUserId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastUpdateDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cancelledByUserId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cancellationDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cancelled",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "cancellationReason",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lineType",
+          "type": "VARCHAR(255)",
+          "notnull": true,
+          "default": "'item'",
+          "pk": 0
+        },
+        {
+          "name": "itemType",
+          "type": "VARCHAR(255)",
+          "notnull": true,
+          "default": "'item'",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "customItemData",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isPromoReward",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "thirdPartySync",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "haveCommission",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "relatedTo",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoDiscountAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoDiscountPercent",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isDiscountDisabled",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "priceTierId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "extraChargeTotal",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "extraCharge",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "comboSetMenuId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "comboSetId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "firedQty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "orderLogs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "transactionId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "transactionNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "receiptNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "customerId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "customerName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "salesTypeId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "tableId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "numberOfPax",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "unitPrice",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "totalLine",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "totalOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdByUserId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cancelledByUserId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cancellationDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cancellationReason",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isSync",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "transactionDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "order_logs_is_sync",
+          "unique": false,
+          "columns": [
+            "isSync"
+          ]
+        },
+        {
+          "name": "order_logs_transaction_id",
+          "unique": false,
+          "columns": [
+            "transactionId"
+          ]
+        }
+      ]
+    },
+    "orderMergeds": {
+      "columns": [
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "orderMergedIds",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "orderPayments": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentMethodId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentAccountId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cardNumber",
+          "type": "VARCHAR",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cardHolder",
+          "type": "VARCHAR",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "referenceNumber",
+          "type": "VARCHAR",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "partnerTransactionId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "partnerPaymentMethodName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "partnerPaymentMethodId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "partnerId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "otherPartyId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "depositId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "depositNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "payerId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "payerName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "orderSplitPayments": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "orderId",
+          "type": "UUIDV4",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "payerId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "payerName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "payableAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "changeAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "orderTaxes": {
+      "columns": [
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "taxId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "taxRate",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "baseAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "taxAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "orders": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "orderNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderDate",
+          "type": "DATE",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "receiptNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "customerId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "customerName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "customerEmail",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "customerPhone",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "salesTypeId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "tableId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "numberOfPax",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "taxInclusive",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lineCount",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lineTotalQty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "subTotal",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountPercent",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceCharged",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceChargeRate",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceChargeAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceChargeTaxId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceChargeTaxRate",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "taxed",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "taxAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "adjustmentAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "total",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "tenderAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "changeAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "status",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdByUserId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastUpdateByUserId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastUpdateDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paidByUserId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentDate",
+          "type": "DATE",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cancelledByUserId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cancellationDate",
+          "type": "DATE",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cancellationDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cancellationReason",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "closingDate",
+          "type": "DATE",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "closingDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "rowVersion",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isSync",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "syncDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "printBillCount",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "'0'",
+          "pk": 0
+        },
+        {
+          "name": "afterClose",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "lineTotalDiscountAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": "'0'",
+          "pk": 0
+        },
+        {
+          "name": "orderName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "queueNumber",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "shiftSessionId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isInvalid",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoSalesTypeId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountLoyaltyId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountLoyaltyName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountLoyaltyPercent",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountLoyaltyAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountLoyaltyDescription",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "membershipProgramId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "membershipLevelId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "membershipDiscountId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "membershipDiscountPercent",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "membershipDiscountAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isTokolunaOrder",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "service",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "type",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qponCoupon",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qponVoucher",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "tips",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentStatus",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "orders_is_sync_is_invalid_status",
+          "unique": false,
+          "columns": [
+            "isSync",
+            "isInvalid",
+            "status"
+          ]
+        },
+        {
+          "name": "orders_is_tokoluna_order",
+          "unique": false,
+          "columns": [
+            "isTokolunaOrder"
+          ]
+        },
+        {
+          "name": "orders_order_date_time",
+          "unique": false,
+          "columns": [
+            "orderDateTime"
+          ]
+        },
+        {
+          "name": "orders_order_date_time_order_number",
+          "unique": false,
+          "columns": [
+            "orderDateTime",
+            "orderNumber"
+          ]
+        },
+        {
+          "name": "orders_order_number",
+          "unique": false,
+          "columns": [
+            "orderNumber"
+          ]
+        },
+        {
+          "name": "orders_payment_date_time_order_number",
+          "unique": false,
+          "columns": [
+            "paymentDateTime",
+            "orderNumber"
+          ]
+        },
+        {
+          "name": "orders_status",
+          "unique": false,
+          "columns": [
+            "status"
+          ]
+        }
+      ]
+    },
+    "outletSettings": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "autoPrint",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "email",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "facebook",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "fax",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "instagram",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastLoginUseId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastOrderNumberDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastSyncTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "phone",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceCharged",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceChargeRate",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceChargeTaxId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceChargeTaxRate",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "taxed",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "taxInclusive",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "taxOnSales",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "twitter",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "website",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "printCaptainOrder",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "autoLockScreen",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "closingTime",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "requiredOrderName",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "pictureUrl",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "pictureLocal",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "allowCustomPriceOrDiscount",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "lastQueueNumber",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "maxQueueNumber",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "'50'",
+          "pk": 0
+        },
+        {
+          "name": "useQueue",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "requiredShift",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "billNotes",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "copyCaptainOrder",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qtyCaptainOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "'1'",
+          "pk": 0
+        },
+        {
+          "name": "copyReceipt",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qtyReceipt",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "'1'",
+          "pk": 0
+        },
+        {
+          "name": "defaultSalesTaxId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastOrderNumber",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastQueueNumberDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "hideFinalCashEndShift",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "useRounding",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "defaultItemNotes",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "useDefaultItemNotes",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "isSuspended",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "outletPictureUrl",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "outletPictureLocal",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "printerAreaSetting",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": "'combined'",
+          "pk": 0
+        },
+        {
+          "name": "taxOnDiscount",
+          "type": "TINYINT(1)",
+          "notnull": true,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "isSyncOpenOrder",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isCanPaymentCash",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "isCanSaveOrder",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "isSppMode",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "serviceChargeBeforeDiscount",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "requiredTable",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "cleanEndShift",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "pinPoint",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "roundingType",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "roundingBase",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "500",
+          "pk": 0
+        },
+        {
+          "name": "subscriptionDueDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "enableStockPreview",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "defaultWarehouseId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "defaultVoidNotes",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "useDefaultVoidNotes",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "currency",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deviceCode",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "defaultSalesTypeId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "enableSeparatePrintLabel",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "enableTableDuration",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "isHoldKitchen",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "paymentMethods": {
+      "columns": [
+        {
+          "name": "paymentMethodId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "paymentMethodType",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentMethodName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentAccountId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isDefaultCash",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "priceLevelPricelists": {
+      "columns": [
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "priceLevelId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 3
+        },
+        {
+          "name": "priceLevelName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isMaster",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "price_level_pricelists_product_id_product_variant_id",
+          "unique": false,
+          "columns": [
+            "productId",
+            "productVariantId"
+          ]
+        }
+      ]
+    },
+    "priceLevels": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isMaster",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "priceTierOrderLines": {
+      "columns": [
+        {
+          "name": "priceTierId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderLineId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "priceTierName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "minimumQty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "originalPrice",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "price_tier_order_lines_order_id",
+          "unique": false,
+          "columns": [
+            "orderId"
+          ]
+        }
+      ]
+    },
+    "priceTiers": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "minimumQty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "price_tiers_product_id_deleted",
+          "unique": false,
+          "columns": [
+            "productId",
+            "deleted"
+          ]
+        }
+      ]
+    },
+    "pricelists": {
+      "columns": [
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "salesTypeId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 3
+        },
+        {
+          "name": "salesTypeName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "price",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isMaster",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "priceLevelId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "pricelists_product_id_product_variant_id",
+          "unique": false,
+          "columns": [
+            "productId",
+            "productVariantId"
+          ]
+        }
+      ]
+    },
+    "printerAreaRels": {
+      "columns": [
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "printerAreaId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "printerItemAreaId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "printerAreas": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "printers": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "deviceId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "printerAreaId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "printerType",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "printerModule",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "printerConfig",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "printoutTemplates": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "showLogo",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "showOrderNumber",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "showDate",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "showAddress",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "showCashierAndUser",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "showAdjustment",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "showServiceCharge",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "showTax",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "showUnitPriceModifier",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "showUnitPriceProduct",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "showOrderDate",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "productCategoryRelations": {
+      "columns": [
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "categoryId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "productModifierRelations": {
+      "columns": [
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "modifierId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "product_modifier_relations_product_id",
+          "unique": false,
+          "columns": [
+            "productId"
+          ]
+        }
+      ]
+    },
+    "productToUserRels": {
+      "columns": [
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "userId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "productVariantToKitchenDisplayRels": {
+      "columns": [
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "kitchenDisplayId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 3
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "product_variant_to_kitchen_display_rels_product_variant_id",
+          "unique": false,
+          "columns": [
+            "productVariantId"
+          ]
+        }
+      ]
+    },
+    "productVariantToPrinterAreaRels": {
+      "columns": [
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "printerAreaId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 3
+        },
+        {
+          "name": "printerItemAreaId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "product_variant_to_printer_area_rels_product_variant_id",
+          "unique": false,
+          "columns": [
+            "productVariantId"
+          ]
+        }
+      ]
+    },
+    "productVariants": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 2
+        },
+        {
+          "name": "sku",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "variantName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "unitPrice",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isMaster",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "attribute1Value",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "attribute2Value",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "attribute3Value",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isOutOfStock",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "isPrintLabel",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "product_variants_product_id",
+          "unique": false,
+          "columns": [
+            "productId"
+          ]
+        }
+      ]
+    },
+    "products": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "sku",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "detailDescription",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "serviceCharged",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "salesTaxId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "uom",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "modifierCount",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "hasVariants",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "variantCount",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "variantAttribute1",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "variantAttribute2",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "variantAttribute3",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "masterVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "pictureUrl",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "pictureLocal",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "printerAreaId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "categoryId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "unitPrice",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "printerItemAreaId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isOutOfStock",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "isFavorite",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "isPrintLabel",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "availableForAllPosUsers",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isDiscountDisabled",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productType",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoCombineds": {
+      "columns": [
+        {
+          "name": "tenantId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoCombinedId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoExtensions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "operatorTerm",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "operatorReward",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "termVariantLength",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountType",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountPercentage",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "maxDiscountAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoItemRewards": {
+      "columns": [
+        {
+          "name": "tenantId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoItemId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoItemTerms": {
+      "columns": [
+        {
+          "name": "tenantId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoItemId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "categoryProductId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoItemVariantRewards": {
+      "columns": [
+        {
+          "name": "tenantId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoItemRewardId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoItemVariantTerms": {
+      "columns": [
+        {
+          "name": "tenantId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoItemTermId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoItems": {
+      "columns": [
+        {
+          "name": "tenantId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "termType",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "rewardType",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "minimumPurchaseAmount",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "maximumDiscountAmount",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountMode",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountValue",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "operatorTerm",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "operatorReward",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoOrderLines": {
+      "columns": [
+        {
+          "name": "orderLineId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "termType",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "rewardType",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountMode",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "discountValue",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productIdReward",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productVariantIdReward",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "totalPromoAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "relatedToVariant",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoOrders": {
+      "columns": [
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoType",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "totalPromoAmountLines",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoProductRewards": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "allVariants",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoProductTerms": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "allVariants",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoProductVariantRewards": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoProductRewardId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoProductVariantTerms": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoProductTermId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "productVariantId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "qty",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoToPaymentMethodRels": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentMethodId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promoToSalesTypeRels": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "promoId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "salesTypeId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sortOrder",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "promos": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "startDate",
+          "type": "DATE",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "endDate",
+          "type": "DATE",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "startTime",
+          "type": "TIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "endTime",
+          "type": "TIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "monday",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "tuesday",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "wednesday",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "friday",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "saturday",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sunday",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "allOutlets",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "inactive",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "itsCombined",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "allPayment",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "useTime",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "endDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "startDateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoActivate",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isMultiple",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "promoType",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "allSalesType",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "allPromoCombined",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "thursday",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isFullDay",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "endDateString",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "startDateString",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "allPaymentMethod",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "useTimespan",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "canBeCombined",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "appliesMultiple",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "type",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "qponOrders": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "couponId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "couponType",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "couponAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "minimumAmountLimit",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "qrisBankAcquirers": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id_transaction_pos",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "createDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "searchKey",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "setllementBankName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "settlementBankAccountNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createUserId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updateUserId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "qrisHistories": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "tenantId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "outletId",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "transactionNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "transactionAmount",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "mdrRate",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "mdrAmount",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "transactionTotal",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "refundAmount",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "transactionDate",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "transactionTime",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "transactionDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentDate",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentTime",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "paymentMethodId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "subPaymentMethod",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "bankAcquirerId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "internalTransactionId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "bankTransactionId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "bankReferenceNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "bankQrCode",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "bankApprovalDate",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isClientTransactionType",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "clientTransactionType",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "clientTransactionId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createUserId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createUserDeviceId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "statusQris",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isSync",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "syncDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "rrn",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "qrisPaymentMethods": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "id_transaction_pos",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "createDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updateDateUtc",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "searchKey",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createUserId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updateUserId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "salesTypes": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isMaster",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "taxed",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "serviceCharged",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "salesTypeId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "priceLevelId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "scanners": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "deviceId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "address",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "class",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isEnabled",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "shiftSessions": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "userId",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "shiftOpeningDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "shiftClosingDate",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "cashOnOpening",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": "'0'",
+          "pk": 0
+        },
+        {
+          "name": "cashOnClosing",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": "'0'",
+          "pk": 0
+        },
+        {
+          "name": "paymentCashTotal",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": "'0'",
+          "pk": 0
+        },
+        {
+          "name": "balance",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": "'0'",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isSync",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "otherPaymentTotal",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": "'0'",
+          "pk": 0
+        },
+        {
+          "name": "difference",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": "'0'",
+          "pk": 0
+        },
+        {
+          "name": "totalTransaction",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "'0'",
+          "pk": 0
+        },
+        {
+          "name": "note",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "totalExpenses",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "totalDeposits",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "totalTips",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "countTips",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "shift_sessions_is_sync_shift_closing_date",
+          "unique": false,
+          "columns": [
+            "isSync",
+            "shiftClosingDate"
+          ]
+        },
+        {
+          "name": "shift_sessions_shift_closing_date",
+          "unique": false,
+          "columns": [
+            "shiftClosingDate"
+          ]
+        }
+      ]
+    },
+    "tableManagements": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "tableId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "capacity",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "startedAt",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "endedAt",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "notifAt",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "warningAt",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "sessionDate",
+          "type": "DATE",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "duration",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "isActive",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "notified",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "notifiedScheduled",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "finalNotified",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "finalNotifiedScheduled",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": [
+        {
+          "name": "table_managements_order_id",
+          "unique": false,
+          "columns": [
+            "orderId"
+          ]
+        },
+        {
+          "name": "table_managements_session_date",
+          "unique": false,
+          "columns": [
+            "sessionDate"
+          ]
+        },
+        {
+          "name": "table_managements_table_id",
+          "unique": false,
+          "columns": [
+            "tableId"
+          ]
+        },
+        {
+          "name": "table_managements_warning_at",
+          "unique": false,
+          "columns": [
+            "warningAt"
+          ]
+        }
+      ]
+    },
+    "tables": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "areaId",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "inUsed",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "tableType",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": "'square'",
+          "pk": 0
+        },
+        {
+          "name": "ordinatAmountOfGrid",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "absisAmountOfGrid",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "ordinatStartingGrid",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "absisStartingGrid",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "minOrderAmountType",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "minOrderAmount",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "hasMinOrderAmount",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "maxOrderDurationMinutes",
+          "type": "INTEGER",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "hasMaxOrderDuration",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "taxes": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "code",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "name",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "rate",
+          "type": "DECIMAL",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "transactionLogs": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "userId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderId",
+          "type": "UUID",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "description",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "date",
+          "type": "DATE",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "data3",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "data2",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "data1",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "dateTime",
+          "type": "DATETIME",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "orderNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "userName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    },
+    "users": {
+      "columns": [
+        {
+          "name": "id",
+          "type": "UUID",
+          "notnull": true,
+          "default": null,
+          "pk": 1
+        },
+        {
+          "name": "firstName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "lastName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "fullName",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "pinNumber",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "pictureUrl",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "pictureLocal",
+          "type": "VARCHAR(255)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "deleted",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "0",
+          "pk": 0
+        },
+        {
+          "name": "createdAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "updatedAt",
+          "type": "DATETIME",
+          "notnull": true,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "permissionCustomPrice",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "permissionReport",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "permissionDiscount",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "permissionVoidItem",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "permissionVoidOrder",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "permissionEdit",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "permissionPay",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "permissionAdmin",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "permissionCustomItem",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": "1",
+          "pk": 0
+        },
+        {
+          "name": "permissionSeeAllUserTransactions",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        },
+        {
+          "name": "permissionPrintBill",
+          "type": "TINYINT(1)",
+          "notnull": false,
+          "default": null,
+          "pk": 0
+        }
+      ],
+      "indexes": []
+    }
+  }
+}

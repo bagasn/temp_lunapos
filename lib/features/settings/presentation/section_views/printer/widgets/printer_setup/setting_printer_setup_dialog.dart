@@ -125,29 +125,28 @@ class _SettingPrinterSetupDialogState
   Widget build(BuildContext mContext) {
     final l10n = AppLocalizations.of(mContext)!;
 
-    return LoaderOverlay(
-      child: BlocConsumer<PrinterSetupCubit, PrinterSetupState>(
-        listener: (context, state) {
-          if (state.viewState == PrinterSetupViewState.loading) {
-            context.loaderOverlay.show();
-          } else {
-            context.loaderOverlay.hide();
-          }
+    return BlocConsumer<PrinterSetupCubit, PrinterSetupState>(
+      listener: (context, state) {
+        if (state.viewState == PrinterSetupViewState.loading) {
+          context.loaderOverlay.show();
+        } else if (context.loaderOverlay.visible) {
+          context.loaderOverlay.hide();
+        }
 
-          if (state.viewState == PrinterSetupViewState.printerSaved) {
-            widget.onSubmitted();
-            if (context.canPop()) {
-              context.pop();
-            }
-            return;
+        if (state.viewState == PrinterSetupViewState.printerSaved) {
+          widget.onSubmitted();
+          if (context.canPop()) {
+            context.pop();
           }
+          return;
+        }
 
-          if (state.selectedModule?.id !=
-              SettingPrinterModule.escposNetwork.name) {
-            _ipAddressController.clear();
-          }
-        },
-        builder: (context, state) {
+        if (state.selectedModule?.id !=
+            SettingPrinterModule.escposNetwork.name) {
+          _ipAddressController.clear();
+        }
+      },
+      builder: (context, state) {
           return Dialog(
             clipBehavior: Clip.antiAlias,
             backgroundColor: Colors.white,
@@ -404,7 +403,6 @@ class _SettingPrinterSetupDialogState
             ),
           );
         },
-      ),
     );
   }
 

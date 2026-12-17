@@ -24,7 +24,7 @@ class OutletCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.only(right: 12),
           decoration: BoxDecoration(
             color: isSelected
                 ? Colors.white.withAlpha(51)
@@ -38,18 +38,21 @@ class OutletCard extends StatelessWidget {
             ),
           ),
           child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Outlet Avatar
               _buildAvatar(),
-              const SizedBox(width: 16),
-              // Outlet Info
+              const SizedBox(width: 12),
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
                       outlet.outletName,
-                      style: AppTextStyles.titleLarge.copyWith(
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.start,
+                      style: AppTextStyles.titleMedium.copyWith(
                         color: AppColors.textWhite,
                         fontWeight: FontWeight.w600,
                       ),
@@ -57,16 +60,15 @@ class OutletCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       outlet.companyName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.start,
                       style: AppTextStyles.bodySmall.copyWith(
                         color: Colors.white.withAlpha(179),
                       ),
                     ),
                   ],
                 ),
-              ),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: Colors.white.withAlpha(179),
               ),
             ],
           ),
@@ -79,13 +81,15 @@ class OutletCard extends StatelessWidget {
     final pictureUrl = outlet.outletPictureUrl;
     if (pictureUrl != null && pictureUrl.isNotEmpty) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(12),
+          bottomLeft: Radius.circular(12),
+        ),
         child: Image.network(
           pictureUrl,
-          width: 52,
-          height: 52,
+          width: 86,
+          height: 86,
           fit: BoxFit.cover,
-          // placeholder: (ctx, url) => _defaultAvatar(),
           errorBuilder: (ctx, err, stack) => _defaultAvatar(),
         ),
       );
@@ -94,18 +98,31 @@ class OutletCard extends StatelessWidget {
   }
 
   Widget _defaultAvatar() {
+    final iSplit = outlet.outletName.split(' ');
+    String initials = '';
+    for (int i = 0; i < iSplit.length; i++) {
+      try {
+        if (initials.length < 2) {
+          initials += iSplit[i].substring(0, 1);
+        } else {
+          break;
+        }
+      } catch (_) {}
+    }
+
     return Container(
-      width: 52,
-      height: 52,
+      width: 86,
+      height: 86,
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(51),
-        shape: BoxShape.circle,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(12),
+          bottomLeft: Radius.circular(12),
+        ),
       ),
       child: Center(
         child: Text(
-          outlet.outletName.isNotEmpty
-              ? outlet.outletName[0].toUpperCase()
-              : 'O',
+          initials.isNotEmpty ? initials.toUpperCase() : '??',
           style: AppTextStyles.headlineMedium.copyWith(
             color: AppColors.textWhite,
             fontWeight: FontWeight.w700,

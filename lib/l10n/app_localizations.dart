@@ -1087,6 +1087,156 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Deskripsi'**
   String get lbl_logDescription;
+
+  /// Username field label on login form
+  ///
+  /// In id, this message translates to:
+  /// **'Username'**
+  String get lbl_username;
+
+  /// Username or email input placeholder on login form
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan email atau username anda'**
+  String get hint_inputUsername;
+
+  /// Validation error when a required field is empty
+  ///
+  /// In id, this message translates to:
+  /// **'Field ini wajib diisi'**
+  String get err_fieldRequired;
+
+  /// Validation error when password field is empty
+  ///
+  /// In id, this message translates to:
+  /// **'Kata sandi wajib diisi'**
+  String get err_passwordRequired;
+
+  /// Application version display text
+  ///
+  /// In id, this message translates to:
+  /// **'Versi {version}'**
+  String txt_appVersion(String version);
+
+  /// Default loading message for fullscreen loader overlay
+  ///
+  /// In id, this message translates to:
+  /// **'Mohon Tunggu...'**
+  String get txt_pleaseWait;
+
+  /// Forgot password page heading
+  ///
+  /// In id, this message translates to:
+  /// **'Lupa password anda?'**
+  String get title_forgotPassword;
+
+  /// Forgot password instruction description
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk mereset password Anda, masukkan alamat email yang Anda gunakan untuk login ke Luna. Link akan dikirim melalui email yang Anda gunakan untuk mengatur ulang password Anda'**
+  String get desc_forgotPassword;
+
+  /// Send password reset link button
+  ///
+  /// In id, this message translates to:
+  /// **'Kirim link'**
+  String get btn_sendLink;
+
+  /// Invalid email validation error message
+  ///
+  /// In id, this message translates to:
+  /// **'Alamat email tidak valid'**
+  String get err_invalidEmail;
+
+  /// Success message after password reset link is sent
+  ///
+  /// In id, this message translates to:
+  /// **'Link reset password telah dikirim ke email Anda'**
+  String get msg_forgotPasswordSuccess;
+
+  /// Error message when opening an external URL fails
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal membuka tautan'**
+  String get err_openUrlFailed;
+
+  /// Create account page title
+  ///
+  /// In id, this message translates to:
+  /// **'Buat Akun'**
+  String get title_register;
+
+  /// Error message when the submitted email is not registered on the server
+  ///
+  /// In id, this message translates to:
+  /// **'Email tidak terdaftar'**
+  String get err_emailNotRegistered;
+
+  /// Fallback error message when forgot password request fails
+  ///
+  /// In id, this message translates to:
+  /// **'Gagal mengirim link reset password'**
+  String get err_forgotPasswordFailed;
+
+  /// Default search input placeholder
+  ///
+  /// In id, this message translates to:
+  /// **'Masukan kata kunci'**
+  String get txt_inputKeyword;
+
+  /// Select POS user page title
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih User'**
+  String get title_selectPosUser;
+
+  /// Search POS user input placeholder
+  ///
+  /// In id, this message translates to:
+  /// **'Cari User'**
+  String get hint_findUser;
+
+  /// Change outlet button label
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti Outlet'**
+  String get btn_changeOutlet;
+
+  /// Confirmation dialog message before changing active outlet
+  ///
+  /// In id, this message translates to:
+  /// **'Anda akan keluar dari outlet ini dan kembali ke halaman pilih outlet. Lanjutkan?'**
+  String get msg_confirmChangeOutlet;
+
+  /// Fallback display name for POS user
+  ///
+  /// In id, this message translates to:
+  /// **'POS User'**
+  String get lbl_posUser;
+
+  /// Error message when local main database is unavailable
+  ///
+  /// In id, this message translates to:
+  /// **'Database tidak tersedia'**
+  String get err_databaseUnavailable;
+
+  /// Error message when selected POS user has no PIN configured
+  ///
+  /// In id, this message translates to:
+  /// **'User tidak memiliki PIN'**
+  String get err_userHasNoPin;
+
+  /// Error message when entered PIN does not match
+  ///
+  /// In id, this message translates to:
+  /// **'PIN salah. Coba lagi.'**
+  String get err_invalidPin;
+
+  /// Change POS user button label
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti User'**
+  String get btn_changeUser;
 }
 
 class _AppLocalizationsDelegate
