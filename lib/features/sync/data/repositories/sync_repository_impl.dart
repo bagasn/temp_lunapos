@@ -789,8 +789,7 @@ Future<void> _saveSyncPromo(
           TablePromoProductVariantRewardCompanion(
             id: Value(pvr.id),
             promoId: Value(pvr.promoId),
-            // Note: Drift table column has a typo `promoProductTRewardId`
-            promoProductTRewardId: Value(pvr.promoProductRewardId),
+            promoProductRewardId: Value(pvr.promoProductRewardId),
             productId: Value(pvr.productId),
             productVariantId: Value(pvr.productVariantId),
             qty: Value(pvr.qty),

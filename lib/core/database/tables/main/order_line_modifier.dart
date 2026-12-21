@@ -22,6 +22,7 @@ class TableOrderLineModifier extends Table {
   TextColumn get description => text().nullable()();
   RealColumn get qty => real().nullable()();
   RealColumn get price => real().nullable()();
+  IntColumn get sortOrder => integer().nullable()();
 
   // Base fields
   DateTimeColumn get createdAt => dateTime().nullable()();

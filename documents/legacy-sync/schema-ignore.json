@@ -3,8 +3,34 @@
   "columnAliases": {
     "outletSettings": {
       "lastLoginUseId": "lastLoginUserId"
+    },
+    "qrisBankAcquirers": {
+      "createDateUtc": "createdDateUtc",
+      "setllementBankName": "settlementBankName"
+    },
+    "qrisPaymentMethods": {
+      "updateDateUtc": "updatedDateUtc"
     }
   },
   "ignoredTables": {},
-  "ignoredColumns": {}
+  "ignoredColumns": {
+    "categories": {
+      "categoryId": {
+        "reason": "Artefak foreign key Sequelize di SQLite legacy; PK adalah id dan relasi ke produk memakai productCategoryRelations"
+      }
+    },
+    "modifiers": {
+      "modifierId": {
+        "reason": "Artefak foreign key Sequelize di SQLite legacy; PK adalah id"
+      },
+      "productId": {
+        "reason": "Artefak foreign key Sequelize di SQLite legacy; relasi ke produk memakai productModifierRelations"
+      }
+    },
+    "salesTypes": {
+      "salesTypeId": {
+        "reason": "Kolom redundan legacy Sequelize; PK adalah id"
+      }
+    }
+  }
 }

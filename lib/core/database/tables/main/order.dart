@@ -90,6 +90,8 @@ class TableOrder extends Table {
   TextColumn get linkedOrder => text()();
   TextColumn get oppoCouponList => text()();
   TextColumn get session => text()();
+  RealColumn get tips => real().nullable()();
+  TextColumn get paymentStatus => text().nullable()();
 
   // Base fields
   DateTimeColumn get createdAt => dateTime().nullable()();

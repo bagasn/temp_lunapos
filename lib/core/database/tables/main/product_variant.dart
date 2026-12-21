@@ -18,6 +18,8 @@ class TableProductVariant extends Table {
   TextColumn get attribute3Value => text().nullable()();
   IntColumn get sortOrder => integer().nullable()();
   BoolColumn get deleted => boolean().withDefault(const Constant(false))();
+  BoolColumn get isOutOfStock => boolean().withDefault(const Constant(false))();
+  BoolColumn get isPrintLabel => boolean().withDefault(const Constant(false))();
   TextColumn get prices => text()();
 
   // Base fields

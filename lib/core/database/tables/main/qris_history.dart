@@ -39,6 +39,8 @@ class TableQrisHistory extends Table {
   TextColumn get createUserDeviceId => text().nullable()();
   IntColumn get statusQris => integer().nullable()();
   TextColumn get orderNumberPos => text()();
+  TextColumn get orderId => text().nullable()();
+  TextColumn get rrn => text().nullable()();
   BoolColumn get isSync => boolean().withDefault(const Constant(false))();
   DateTimeColumn get syncDate => dateTime().nullable()();
 

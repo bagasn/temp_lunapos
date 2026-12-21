@@ -1,9 +1,13 @@
 import 'package:drift/drift.dart';
 
 @DataClassName('TableManagement')
+@TableIndex(name: 'table_managements_order_id', columns: {#orderId})
+@TableIndex(name: 'table_managements_session_date', columns: {#sessionDate})
+@TableIndex(name: 'table_managements_table_id', columns: {#tableId})
+@TableIndex(name: 'table_managements_warning_at', columns: {#warningAt})
 class TableTableManagement extends Table {
   @override
-  String get tableName => 'tableManagement';
+  String get tableName => 'tableManagements';
 
   TextColumn get id => text()();
   TextColumn get tableId => text().nullable()();
@@ -13,6 +17,7 @@ class TableTableManagement extends Table {
   IntColumn get startedAt => integer().nullable()();
   IntColumn get endedAt => integer().nullable()();
   IntColumn get notifAt => integer().nullable()();
+  BoolColumn get isActive => boolean().withDefault(const Constant(true))();
   BoolColumn get notified => boolean().withDefault(const Constant(false))();
   BoolColumn get notifiedScheduled => boolean().withDefault(const Constant(false))();
   IntColumn get warningAt => integer().nullable()();

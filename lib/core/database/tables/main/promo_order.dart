@@ -5,6 +5,7 @@ class TablePromoOrder extends Table {
   @override
   String get tableName => 'promoOrders';
 
+  TextColumn get id => text()();
   TextColumn get promoId => text()();
   TextColumn get orderId => text()();
   TextColumn get promoName => text().nullable()();
@@ -17,4 +18,7 @@ class TablePromoOrder extends Table {
   DateTimeColumn get createdAt => dateTime().nullable()();
   DateTimeColumn get updatedAt => dateTime().nullable()();
   DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
 }

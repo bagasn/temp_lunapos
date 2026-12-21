@@ -5,6 +5,8 @@ import 'package:pos/core/database/tables/main/address.dart';
 import 'package:pos/core/database/tables/main/area_user_relation.dart';
 import 'package:pos/core/database/tables/main/area.dart';
 import 'package:pos/core/database/tables/main/category.dart';
+import 'package:pos/core/database/tables/main/combo_set_item.dart';
+import 'package:pos/core/database/tables/main/combo_set_menu.dart';
 import 'package:pos/core/database/tables/main/comission_order_line_relation.ts.dart';
 import 'package:pos/core/database/tables/main/coupon_order.dart';
 import 'package:pos/core/database/tables/main/customer.dart';
@@ -13,6 +15,7 @@ import 'package:pos/core/database/tables/main/delivery.dart';
 import 'package:pos/core/database/tables/main/discount.dart';
 import 'package:pos/core/database/tables/main/employee_product_commission_relation.dart';
 import 'package:pos/core/database/tables/main/employee.dart';
+import 'package:pos/core/database/tables/main/kitchen_display.dart';
 import 'package:pos/core/database/tables/main/linked_order.dart';
 import 'package:pos/core/database/tables/main/modifier_item.dart';
 import 'package:pos/core/database/tables/main/modifier.dart';
@@ -21,6 +24,7 @@ import 'package:pos/core/database/tables/main/order_line.dart';
 import 'package:pos/core/database/tables/main/order_log.dart';
 import 'package:pos/core/database/tables/main/order_merged.dart';
 import 'package:pos/core/database/tables/main/order_payment.dart';
+import 'package:pos/core/database/tables/main/order_split_payment.dart';
 import 'package:pos/core/database/tables/main/order_tax.dart';
 import 'package:pos/core/database/tables/main/order.dart';
 import 'package:pos/core/database/tables/main/outlet_setting.dart';
@@ -37,9 +41,18 @@ import 'package:pos/core/database/tables/main/product_category_relation.dart';
 import 'package:pos/core/database/tables/main/product_modifier_relation.dart';
 import 'package:pos/core/database/tables/main/product_pricelist.dart';
 import 'package:pos/core/database/tables/main/product_user_relation.dart';
+import 'package:pos/core/database/tables/main/product_variant_to_kitchen_display_rel.dart';
+import 'package:pos/core/database/tables/main/product_variant_to_printer_area_rel.dart';
 import 'package:pos/core/database/tables/main/product_variant.dart';
 import 'package:pos/core/database/tables/main/product.dart';
+import 'package:pos/core/database/tables/main/promo_combined.dart';
 import 'package:pos/core/database/tables/main/promo_extension.dart';
+import 'package:pos/core/database/tables/main/promo_item_reward.dart';
+import 'package:pos/core/database/tables/main/promo_item_term.dart';
+import 'package:pos/core/database/tables/main/promo_item_variant_reward.dart';
+import 'package:pos/core/database/tables/main/promo_item_variant_term.dart';
+import 'package:pos/core/database/tables/main/promo_item.dart';
+import 'package:pos/core/database/tables/main/promo_order_line.dart';
 import 'package:pos/core/database/tables/main/promo_order.dart';
 import 'package:pos/core/database/tables/main/promo_product_reward.dart';
 import 'package:pos/core/database/tables/main/promo_product_term.dart';
@@ -69,6 +82,8 @@ part 'main_database.g.dart';
     TableAreaToUserRel,
     TableArea,
     TableCategory,
+    TableComboSetItem,
+    TableComboSetMenu,
     TableCommissionToOrderLine,
     TableCouponOrder,
     TableCustomer,
@@ -77,6 +92,7 @@ part 'main_database.g.dart';
     TableDiscount,
     TableEmployeeToProductCommissionRelation,
     TableEmployee,
+    TableKitchenDisplay,
     TableLinkedOrder,
     TableModifierItem,
     TableModifier,
@@ -85,6 +101,7 @@ part 'main_database.g.dart';
     TableOrderLog,
     TableOrderMerged,
     TableOrderPayment,
+    TableOrderSplitPayment,
     TableOrderTax,
     TableOrder,
     TableOutletSetting,
@@ -101,9 +118,18 @@ part 'main_database.g.dart';
     TableProductModifierRelation,
     TableProductPricelist,
     TableproductToUserRel,
+    TableProductVariantToKitchenDisplayRel,
+    TableProductVariantToPrinterAreaRel,
     TableProductVariant,
     TableProduct,
+    TablePromoCombined,
     TablePromoExtension,
+    TablePromoItemReward,
+    TablePromoItemTerm,
+    TablePromoItemVariantReward,
+    TablePromoItemVariantTerm,
+    TablePromoItem,
+    TablePromoOrderLine,
     TablePromoOrder,
     TablePromoProductReward,
     TablePromoProductTerm,
@@ -128,6 +154,8 @@ part 'main_database.g.dart';
 )
 class MainDatabase extends _$MainDatabase {
   MainDatabase(String dbName) : super(connectDatabase(dbName));
+
+  MainDatabase.forTesting(super.executor);
 
   @override
   int get schemaVersion => 1;

@@ -10,6 +10,7 @@ class TablePrinter extends Table {
   TextColumn get printerType => text()();
   TextColumn get printerModule => text()();
   TextColumn get printerConfig => text()();
+  TextColumn get deviceId => text().nullable()();
 
   // Base fields
   DateTimeColumn get createdAt => dateTime().nullable()();

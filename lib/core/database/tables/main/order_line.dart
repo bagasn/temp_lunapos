@@ -54,6 +54,14 @@ class TableOrderLine extends Table {
   TextColumn get cancelledByUser => text()();
   TextColumn get modifiers => text()();
   TextColumn get priceTier => text()();
+  TextColumn get customItemData => text().nullable()();
+  BoolColumn get thirdPartySync => boolean().nullable()();
+  BoolColumn get isDiscountDisabled => boolean().nullable()();
+  RealColumn get extraChargeTotal => real().nullable()();
+  RealColumn get extraCharge => real().nullable()();
+  TextColumn get comboSetMenuId => text().nullable()();
+  TextColumn get comboSetId => text().nullable()();
+  IntColumn get firedQty => integer().nullable()();
 
   // Base fields
   DateTimeColumn get createdAt => dateTime().nullable()();

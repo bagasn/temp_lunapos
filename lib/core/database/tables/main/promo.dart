@@ -28,6 +28,17 @@ class TablePromo extends Table {
   BoolColumn get allPaymentMethod => boolean().nullable()();
   BoolColumn get inactive => boolean().nullable()();
   BoolColumn get deleted => boolean().withDefault(const Constant(false))();
+  BoolColumn get allOutlets => boolean().nullable()();
+  BoolColumn get itsCombined => boolean().nullable()();
+  BoolColumn get allPayment => boolean().nullable()();
+  BoolColumn get useTime => boolean().nullable()();
+  BoolColumn get promoActivate => boolean().nullable()();
+  BoolColumn get isMultiple => boolean().nullable()();
+  IntColumn get promoType => integer().nullable()();
+  BoolColumn get allPromoCombined => boolean().nullable()();
+  BoolColumn get isFullDay => boolean().nullable()();
+  TextColumn get endDateString => text().nullable()();
+  TextColumn get startDateString => text().nullable()();
 
   // Base fields
   DateTimeColumn get createdAt => dateTime().nullable()();

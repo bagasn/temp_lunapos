@@ -12,6 +12,8 @@ class TableProductPricelist extends Table {
   RealColumn get price => real().nullable()();
   BoolColumn get isMaster => boolean().nullable()();
   BoolColumn get deleted => boolean().withDefault(const Constant(false))();
+  TextColumn get description => text().nullable()();
+  TextColumn get priceLevelId => text().nullable()();
 
   // Base fields
   DateTimeColumn get createdAt => dateTime().nullable()();

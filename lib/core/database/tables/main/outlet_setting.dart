@@ -84,6 +84,25 @@ class TableOutletSetting extends Table {
   TextColumn get defaultWarehouseId => text().nullable()();
   BoolColumn get enableStockPreview =>
       boolean().withDefault(const Constant(false))();
+  TextColumn get name => text().nullable()();
+  BoolColumn get isSuspended =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get outletPictureUrl => text().nullable()();
+  TextColumn get outletPictureLocal => text().nullable()();
+  TextColumn get printerAreaSetting =>
+      text().withDefault(const Constant('combined'))();
+  TextColumn get defaultVoidNotes => text().nullable()();
+  BoolColumn get useDefaultVoidNotes =>
+      boolean().withDefault(const Constant(false))();
+  TextColumn get currency => text().nullable()();
+  TextColumn get deviceCode => text().nullable()();
+  TextColumn get defaultSalesTypeId => text().nullable()();
+  BoolColumn get enableSeparatePrintLabel =>
+      boolean().withDefault(const Constant(false))();
+  BoolColumn get enableTableDuration =>
+      boolean().withDefault(const Constant(false))();
+  BoolColumn get isHoldKitchen =>
+      boolean().withDefault(const Constant(false))();
 
   // Base fields
   DateTimeColumn get createdAt => dateTime().nullable()();

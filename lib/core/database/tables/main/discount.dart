@@ -9,6 +9,8 @@ class TableDiscount extends Table {
   TextColumn get name => text().nullable()();
   TextColumn get discountMode => text().nullable()();
   RealColumn get discountValue => real().nullable()();
+  RealColumn get maximumDiscountAmount => real().nullable()();
+  RealColumn get minimumPurchaseAmount => real().nullable()();
   BoolColumn get deleted => boolean().withDefault(const Constant(false))();
 
   // Base fields

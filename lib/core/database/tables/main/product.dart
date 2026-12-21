@@ -35,6 +35,10 @@ class TableProduct extends Table {
   TextColumn get printerArea => text()();
   TextColumn get printerItemArea => text()();
   TextColumn get priceTiers => text()();
+  TextColumn get categoryId => text().nullable()();
+  RealColumn get unitPrice => real().nullable()();
+  BoolColumn get isPrintLabel => boolean().withDefault(const Constant(false))();
+  IntColumn get productType => integer().nullable()();
 
   // Base fields
   DateTimeColumn get createdAt => dateTime().nullable()();

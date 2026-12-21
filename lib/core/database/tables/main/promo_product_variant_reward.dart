@@ -7,7 +7,7 @@ class TablePromoProductVariantReward extends Table {
 
   TextColumn get id => text()();
   TextColumn get promoId => text()();
-  TextColumn get promoProductTRewardId => text()();
+  TextColumn get promoProductRewardId => text().nullable()();
   TextColumn get productId => text().nullable()();
   TextColumn get productVariantId => text().nullable()();
   IntColumn get qty => integer().nullable()();

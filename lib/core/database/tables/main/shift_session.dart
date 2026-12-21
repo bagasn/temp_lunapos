@@ -17,6 +17,11 @@ class TableShiftSession extends Table {
   RealColumn get difference => real().withDefault(const Constant(0))();
   IntColumn get totalTransaction => integer().withDefault(const Constant(0))();
   RealColumn get spendMoney => real()();
+  TextColumn get note => text().nullable()();
+  RealColumn get totalExpenses => real().nullable()();
+  RealColumn get totalDeposits => real().nullable()();
+  RealColumn get totalTips => real().withDefault(const Constant(0))();
+  IntColumn get countTips => integer().withDefault(const Constant(0))();
   BoolColumn get isSync => boolean().withDefault(const Constant(false))();
 
   // Base fields

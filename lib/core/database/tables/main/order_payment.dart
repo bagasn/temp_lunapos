@@ -5,6 +5,7 @@ class TableOrderPayment extends Table {
   @override
   String get tableName => 'orderPayments';
 
+  TextColumn get id => text()();
   TextColumn get orderId => text().nullable()();
   TextColumn get paymentMethodId => text().nullable()();
   TextColumn get paymentAccountId => text().nullable()();
@@ -20,6 +21,8 @@ class TableOrderPayment extends Table {
   TextColumn get depositId => text().nullable()();
   TextColumn get depositNumber => text().nullable()();
   IntColumn get sortOrder => integer().nullable()();
+  TextColumn get payerId => text().nullable()();
+  TextColumn get payerName => text().nullable()();
   TextColumn get order => text()();
   TextColumn get paymentMethod => text()();
 
@@ -27,4 +30,7 @@ class TableOrderPayment extends Table {
   DateTimeColumn get createdAt => dateTime().nullable()();
   DateTimeColumn get updatedAt => dateTime().nullable()();
   DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
 }

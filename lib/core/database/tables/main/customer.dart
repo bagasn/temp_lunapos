@@ -28,6 +28,7 @@ class TableCustomer extends Table {
   TextColumn get bankAccountName => text().nullable()();
   TextColumn get bankAccountNumber => text().nullable()();
   TextColumn get pricingCategoryId => text().nullable()();
+  TextColumn get note => text().nullable()();
   BoolColumn get isSync => boolean().nullable()();
   DateTimeColumn get syncDate => dateTime().nullable()();
   TextColumn get createdByUserId => text().nullable()();
