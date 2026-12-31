@@ -592,4 +592,25 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get btn_changeUser => 'Ganti User';
+
+  @override
+  String get msg_syncSuccess => 'Sinkronisasi data berhasil';
+
+  @override
+  String get err_syncOngoing =>
+      'Sinkronisasi sedang berlangsung. Mohon tunggu sebentar.';
+
+  @override
+  String get err_noInternet =>
+      'Tidak ada koneksi internet. Periksa jaringan Anda.';
+
+  @override
+  String get err_outletSuspended =>
+      'Outlet sedang ditangguhkan. Sinkronisasi dibatalkan.';
+
+  @override
+  String get err_syncFailed => 'Sinkronisasi gagal. Silakan coba lagi.';
+
+  @override
+  String get txt_neverSynced => 'Belum pernah disinkronkan';
 }

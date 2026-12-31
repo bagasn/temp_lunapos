@@ -1,25 +1,29 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:pos/core/sync/domain/entities/sync_status.dart';
+import 'package:pos/core/sync/services/auto_sync_service.dart';
+import 'package:pos/core/sync/services/sync_service.dart';
 import 'package:pos/features/auth/select_outlet/data/repositories/auth_outlet_repository.dart';
 import 'package:pos/features/auth/select_outlet/domain/entities/auth_outlet_entity.dart';
 import 'package:pos/features/auth/select_outlet/presentation/bloc/auth_outlet_event.dart';
 import 'package:pos/features/auth/select_outlet/presentation/bloc/auth_outlet_state.dart';
-import 'package:pos/features/sync/domain/models/sync_entity.dart';
-import 'package:pos/features/sync/domain/repositories/sync_repository.dart';
-import 'package:pos/shared/domain/entities/failure.dart';
 import 'package:pos/shared/utilities/log_util.dart';
 
 @injectable
 class AuthOutletBloc extends Bloc<AuthOutletEvent, AuthOutletState> {
   final AuthOutletRepository _repository;
-  final SyncRepository _syncRepo;
+  final SyncService _syncService;
+  final AutoSyncService _autoSyncService;
 
   List<AuthOutletEntity> _allOutlets = const [];
   String _searchKeyword = '';
   bool _hasFetchedFromRemote = false;
 
-  AuthOutletBloc(this._repository, this._syncRepo)
-    : super(const AuthOutletInitial()) {
+  AuthOutletBloc(
+    this._repository,
+    this._syncService,
+    this._autoSyncService,
+  ) : super(const AuthOutletInitial()) {
     on<AuthOutletFetchStarted>(_onFetch);
     on<AuthOutletsLoaded>(_onOutletsLoaded);
     on<AuthOutletSearchChanged>(_onSearchChanged);
@@ -94,28 +98,22 @@ class AuthOutletBloc extends Bloc<AuthOutletEvent, AuthOutletState> {
     await selectResult.fold(
       (failure) async => emit(AuthOutletTokenFailure(failure)),
       (_) async {
-        try {
-          final syncResult = await _syncRepo.getInitialData(
-            SyncEntity(
-              outletId: event.outlet.outletId,
-              companyId: event.outlet.companyId,
-              outletSynced: false,
-              productSynced: false,
-              promoSynced: false,
-            ),
-          );
+        final syncResult = await _syncService.executePull(
+          force: true,
+          source: SyncTriggerSource.selectOutlet,
+        );
 
-          LogUtil.d('database insert value ${syncResult.toString()}');
-          emit(const AuthOutletTokenSuccess());
-        } on DatabaseFailure catch (error) {
-          emit(AuthOutletTokenFailure(error));
-        } catch (error, stackTrace) {
-          emit(
-            AuthOutletTokenFailure(
-              NetworkFailure.error(error, stackTrace: stackTrace),
-            ),
-          );
-        }
+        syncResult.fold(
+          (failure) {
+            LogUtil.w('Initial pull sync failed: ${failure.errorMessage}');
+            emit(AuthOutletTokenFailure(failure));
+          },
+          (result) {
+            LogUtil.d('Initial pull sync completed: $result');
+            _autoSyncService.start();
+            emit(const AuthOutletTokenSuccess());
+          },
+        );
       },
     );
   }
@@ -125,6 +123,7 @@ class AuthOutletBloc extends Bloc<AuthOutletEvent, AuthOutletState> {
     Emitter<AuthOutletState> emit,
   ) async {
     emit(const AuthOutletTokenFetching());
+    _autoSyncService.stop();
     final result = await _repository.logout();
     result.fold(
       (failure) => emit(AuthOutletTokenFailure(failure)),

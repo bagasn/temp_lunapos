@@ -109,6 +109,38 @@ class PrinterFailure extends Failure {
   const PrinterFailure(super.message);
 }
 
+enum SyncFailureReason {
+  ongoing,
+  noInternet,
+  outletSuspended,
+  noActiveOutlet,
+  databaseNotReady,
+  unknown,
+}
+
+class SyncFailure extends Failure {
+  final SyncFailureReason reason;
+
+  const SyncFailure(this.reason, super.message);
+
+  factory SyncFailure.ongoing() =>
+      const SyncFailure(SyncFailureReason.ongoing, 'sync_ongoing');
+
+  factory SyncFailure.noInternet() =>
+      const SyncFailure(SyncFailureReason.noInternet, 'no_internet_access');
+
+  factory SyncFailure.outletSuspended() =>
+      const SyncFailure(SyncFailureReason.outletSuspended, 'outlet_suspended');
+
+  factory SyncFailure.noActiveOutlet() =>
+      const SyncFailure(SyncFailureReason.noActiveOutlet, 'no_active_outlet');
+
+  factory SyncFailure.databaseNotReady() => const SyncFailure(
+    SyncFailureReason.databaseNotReady,
+    'database_not_ready',
+  );
+}
+
 class UnknownFailure extends Failure {
   const UnknownFailure(super.message);
 }

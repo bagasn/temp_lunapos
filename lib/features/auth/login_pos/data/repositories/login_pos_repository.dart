@@ -5,6 +5,7 @@ import 'package:dartz/dartz.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pos/core/database/app_database_manager.dart';
 import 'package:pos/core/local_storage/session_manager.dart';
+import 'package:pos/core/sync/services/auto_sync_service.dart';
 import 'package:pos/features/auth/login_pos/data/datasources/login_pos_local_datasource.dart';
 import 'package:pos/features/auth/login_pos/domain/entities/active_outlet_info_entity.dart';
 import 'package:pos/features/auth/login_pos/domain/entities/login_pos_error_code.dart';
@@ -16,11 +17,13 @@ class LoginPosRepository {
   final LoginPosLocalDataSource _localDataSource;
   final AppDatabaseManager _databaseManager;
   final SessionManager _sessionManager;
+  final AutoSyncService _autoSyncService;
 
   LoginPosRepository(
     this._localDataSource,
     this._databaseManager,
     this._sessionManager,
+    this._autoSyncService,
   );
 
   Future<Either<Failure, ActiveOutletInfoEntity>> getActiveOutletInfo() async {
@@ -88,6 +91,7 @@ class LoginPosRepository {
 
   Future<Either<Failure, Unit>> changeOutlet() async {
     try {
+      _autoSyncService.stop();
       await _databaseManager.closeMainDatabase();
       await _sessionManager.activeOutlet.clear();
       await _sessionManager.posUser.clear();

@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:loader_overlay/loader_overlay.dart';
+import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
 import 'package:pos/core/theme/app_text_styles.dart';
 import 'package:pos/features/settings/presentation/section_views/system/bloc/setting_system_bloc.dart';
-import 'package:pos/generated/colors.gen.dart';
 import 'package:pos/features/settings/presentation/widgets/setting_section_title.dart';
+import 'package:pos/generated/colors.gen.dart';
 import 'package:pos/l10n/app_localizations.dart';
+import 'package:pos/shared/domain/entities/failure.dart';
+import 'package:pos/shared/services/popup_service.dart';
 import 'package:pos/shared/widgets/dialog/confirmation_dialog.dart';
 
 /// System Settings section view.
 ///
 /// Displays a two-column layout:
-/// - Left: Outlet, Connection mode, Sync, Backup & Restore rows
-/// - Right: QR code card (IP address) and Version card
+/// - Left: Outlet, Sync, Backup & Restore rows
+/// - Right: Version card
 class SystemSection extends StatelessWidget {
   const SystemSection({super.key});
 
@@ -22,13 +27,69 @@ class SystemSection extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return BlocConsumer<SettingSystemBloc, SettingSystemState>(
-      listenWhen: (previous, current) =>
-          !previous.isRedirectToSelectOutlet && current.isRedirectToSelectOutlet,
       listener: (context, state) {
-        context.go(AppRoutePaths.selectOutlet.path);
+        if (state.isSyncing) {
+          if (!context.loaderOverlay.visible) {
+            context.loaderOverlay.show();
+          }
+        } else {
+          if (context.loaderOverlay.visible) {
+            context.loaderOverlay.hide();
+          }
+        }
+
+        if (state.isRedirectToSelectOutlet) {
+          if (context.loaderOverlay.visible) {
+            context.loaderOverlay.hide();
+          }
+          context.go(AppRoutePaths.selectOutlet.path);
+          return;
+        }
+
+        if (!state.isSyncing &&
+            state.syncFeedbackType != SettingSystemSyncFeedbackType.none) {
+          final popup = locator<PopupService>();
+          if (state.syncFeedbackType == SettingSystemSyncFeedbackType.success) {
+            popup.show(
+              context,
+              message: l10n.msg_syncSuccess,
+              type: PopupType.success,
+            );
+          } else {
+            popup.show(
+              context,
+              message: _resolveSyncErrorMessage(l10n, state.syncFailure),
+              type: PopupType.error,
+            );
+          }
+        }
       },
+      listenWhen: (previous, current) =>
+          previous.isSyncing != current.isSyncing ||
+          previous.syncFeedbackToken != current.syncFeedbackToken ||
+          (!previous.isRedirectToSelectOutlet &&
+              current.isRedirectToSelectOutlet),
       builder: (context, state) => _buildContent(context, l10n, state),
     );
+  }
+
+  String _resolveSyncErrorMessage(AppLocalizations l10n, Failure? failure) {
+    if (failure is SyncFailure) {
+      return switch (failure.reason) {
+        SyncFailureReason.ongoing => l10n.err_syncOngoing,
+        SyncFailureReason.noInternet => l10n.err_noInternet,
+        SyncFailureReason.outletSuspended => l10n.err_outletSuspended,
+        SyncFailureReason.noActiveOutlet ||
+        SyncFailureReason.databaseNotReady ||
+        SyncFailureReason.unknown => l10n.err_syncFailed,
+      };
+    }
+    return l10n.err_syncFailed;
+  }
+
+  String _formatLastSyncTime(AppLocalizations l10n, DateTime? lastSyncTime) {
+    if (lastSyncTime == null) return l10n.txt_neverSynced;
+    return DateFormat('dd/MM/yyyy   HH:mm:ss').format(lastSyncTime.toLocal());
   }
 
   Widget _buildContent(
@@ -54,17 +115,19 @@ class SystemSection extends StatelessWidget {
                   label: l10n.lbl_settingOutlet,
                   value: state.outletName,
                   actionButton: OutlinedButton.icon(
-                    onPressed: () async {
-                      final confirm = await showConfirmationDialog(
-                        context: context,
-                        message: l10n.txt_logoutConfirmation,
-                      );
-                      if (confirm == true && context.mounted) {
-                        context.read<SettingSystemBloc>().add(
-                          SettingSystemChangeOutletConfirmed(),
-                        );
-                      }
-                    },
+                    onPressed: state.isSyncing
+                        ? null
+                        : () async {
+                            final confirm = await showConfirmationDialog(
+                              context: context,
+                              message: l10n.txt_logoutConfirmation,
+                            );
+                            if (confirm == true && context.mounted) {
+                              context.read<SettingSystemBloc>().add(
+                                SettingSystemChangeOutletConfirmed(),
+                              );
+                            }
+                          },
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.primary,
                       side: const BorderSide(color: AppColors.primary),
@@ -97,16 +160,25 @@ class SystemSection extends StatelessWidget {
                         style: AppTextStyles.bodyMedium,
                       ),
                       const SizedBox(width: 4),
-                      Text(
-                        '21/09/2026   17:10:22',
-                        style: AppTextStyles.bodyMedium.copyWith(
-                          fontWeight: FontWeight.w600,
+                      Flexible(
+                        child: Text(
+                          _formatLastSyncTime(l10n, state.lastSyncTime),
+                          style: AppTextStyles.bodyMedium.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ],
                   ),
                   actionButton: ElevatedButton.icon(
-                    onPressed: () {},
+                    onPressed: state.isSyncing
+                        ? null
+                        : () {
+                            context.read<SettingSystemBloc>().add(
+                              SettingSystemManualSyncRequested(),
+                            );
+                          },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       foregroundColor: AppColors.textWhite,
@@ -195,7 +267,7 @@ class SystemSection extends StatelessWidget {
 
                 // Version card
                 Container(
-                  margin: EdgeInsets.only(top: 16),
+                  margin: const EdgeInsets.only(top: 16),
                   width: double.infinity,
                   decoration: BoxDecoration(
                     color: AppColors.charcoal50,

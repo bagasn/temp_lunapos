@@ -569,5 +569,29 @@
   "btn_changeUser": "Change User",
   "@btn_changeUser": {
     "description": "Change POS user button label"
+  },
+  "msg_syncSuccess": "Data synchronization completed successfully",
+  "@msg_syncSuccess": {
+    "description": "Success message after manual sync completes"
+  },
+  "err_syncOngoing": "Synchronization is already in progress. Please wait.",
+  "@err_syncOngoing": {
+    "description": "Error message when a sync operation is already in progress"
+  },
+  "err_noInternet": "No internet connection. Please check your network.",
+  "@err_noInternet": {
+    "description": "Error message when device has no internet connection during sync"
+  },
+  "err_outletSuspended": "Outlet is currently suspended. Synchronization aborted.",
+  "@err_outletSuspended": {
+    "description": "Error message when outlet is suspended during sync"
+  },
+  "err_syncFailed": "Synchronization failed. Please try again.",
+  "@err_syncFailed": {
+    "description": "Generic sync failure error message"
+  },
+  "txt_neverSynced": "Never synchronized",
+  "@txt_neverSynced": {
+    "description": "Placeholder text when last sync time is not available"
   }
 }

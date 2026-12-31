@@ -1,8 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pos/core/di/injection_container.dart';
 import 'package:pos/core/local_storage/session_manager.dart';
 import 'package:pos/core/navigation/app_route_paths.dart';
+import 'package:pos/core/sync/domain/entities/sync_status.dart';
+import 'package:pos/core/sync/services/auto_sync_service.dart';
+import 'package:pos/core/sync/services/sync_service.dart';
 import 'package:pos/generated/assets.gen.dart';
 import 'package:pos/generated/colors.gen.dart';
 
@@ -70,6 +75,13 @@ class __BootContentState extends State<_BootContent> {
 
     String redirectPath;
     if (isLoggedIn && hasActiveOutlet) {
+      locator<AutoSyncService>().start();
+      unawaited(
+        locator<SyncService>().executePull(
+          force: false,
+          source: SyncTriggerSource.boot,
+        ),
+      );
       redirectPath = AppRoutePaths.home.path;
     } else {
       redirectPath = AppRoutePaths.login.path;

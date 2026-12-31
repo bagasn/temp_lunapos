@@ -1237,6 +1237,42 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Ganti User'**
   String get btn_changeUser;
+
+  /// Success message after manual sync completes
+  ///
+  /// In id, this message translates to:
+  /// **'Sinkronisasi data berhasil'**
+  String get msg_syncSuccess;
+
+  /// Error message when a sync operation is already in progress
+  ///
+  /// In id, this message translates to:
+  /// **'Sinkronisasi sedang berlangsung. Mohon tunggu sebentar.'**
+  String get err_syncOngoing;
+
+  /// Error message when device has no internet connection during sync
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada koneksi internet. Periksa jaringan Anda.'**
+  String get err_noInternet;
+
+  /// Error message when outlet is suspended during sync
+  ///
+  /// In id, this message translates to:
+  /// **'Outlet sedang ditangguhkan. Sinkronisasi dibatalkan.'**
+  String get err_outletSuspended;
+
+  /// Generic sync failure error message
+  ///
+  /// In id, this message translates to:
+  /// **'Sinkronisasi gagal. Silakan coba lagi.'**
+  String get err_syncFailed;
+
+  /// Placeholder text when last sync time is not available
+  ///
+  /// In id, this message translates to:
+  /// **'Belum pernah disinkronkan'**
+  String get txt_neverSynced;
 }
 
 class _AppLocalizationsDelegate

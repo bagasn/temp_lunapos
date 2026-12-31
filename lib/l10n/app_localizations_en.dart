@@ -591,4 +591,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get btn_changeUser => 'Change User';
+
+  @override
+  String get msg_syncSuccess => 'Data synchronization completed successfully';
+
+  @override
+  String get err_syncOngoing =>
+      'Synchronization is already in progress. Please wait.';
+
+  @override
+  String get err_noInternet =>
+      'No internet connection. Please check your network.';
+
+  @override
+  String get err_outletSuspended =>
+      'Outlet is currently suspended. Synchronization aborted.';
+
+  @override
+  String get err_syncFailed => 'Synchronization failed. Please try again.';
+
+  @override
+  String get txt_neverSynced => 'Never synchronized';
 }
